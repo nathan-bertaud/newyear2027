@@ -1,0 +1,12 @@
+// Temps réel seul, lancé à côté de `next dev`. Ne jamais déployer cette config.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "newyear2027-dev",
+  "main": "worker/dev.ts",
+  "compatibility_date": "2026-12-01",
+  "dev": { "port": 8799, "ip": "0.0.0.0" },
+  "durable_objects": {
+    "bindings": [{ "name": "CEREMONY", "class_name": "Ceremony" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Ceremony"] }]
+}

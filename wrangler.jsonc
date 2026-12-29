@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "newyear2027",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "durable_objects": {
+    "bindings": [{ "name": "CEREMONY", "class_name": "Ceremony" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Ceremony"] }],
+  "observability": { "enabled": true }
+}
