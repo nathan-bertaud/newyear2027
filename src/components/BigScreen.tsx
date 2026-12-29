@@ -3,6 +3,7 @@
 import QRCode from "qrcode";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { CATEGORIES, EVENT, type Category } from "@/data/ceremony";
+import { JOKES, pick, turnoutJoke } from "@/data/jokes";
 import type { Player } from "@/lib/protocol";
 import { LAST_STEP, sceneAt, winnersOf, type Scene, type Tally } from "@/lib/steps";
 import { useCeremony } from "@/lib/useCeremony";
@@ -12,6 +13,7 @@ import { Curtain } from "./Curtain";
 import { Envelope } from "./Envelope";
 import { GoldLeaf } from "./GoldLeaf";
 import { Portrait } from "./Portrait";
+import { Quips } from "./Quips";
 import { Statuette } from "./Statuette";
 
 const CODE_KEY = "oscars.host";
@@ -69,7 +71,7 @@ export function BigScreen() {
     return () => window.removeEventListener("keydown", onKey);
   }, [move]);
 
-  if (!state) return <main className="screen screen-center"><Curtain /><p>Ouverture des portes…</p></main>;
+  if (!state) return <main className="screen screen-center"><Curtain /><p>Ouverture des portes… {JOKES.loading}</p></main>;
 
   if (!isHost) {
     const submit = (event: FormEvent) => {
@@ -83,10 +85,11 @@ export function BigScreen() {
         <Curtain />
         <Statuette />
         <h1>Régie</h1>
+        <p className="aside">{JOKES.hostLogin}</p>
         <form className="entry" onSubmit={submit}>
           <label htmlFor="code">Code de la régie</label>
           <input id="code" type="password" value={code} onChange={(e) => setCode(e.target.value)} required autoFocus />
-          {error === "bad_code" && <p className="form-error" role="alert">Ce code ne correspond pas.</p>}
+          {error === "bad_code" && <p className="form-error" role="alert">Ce code ne correspond pas. Bien tenté.</p>}
           <button className="btn" disabled={!connected}>Prendre la main</button>
         </form>
       </main>
@@ -106,10 +109,10 @@ export function BigScreen() {
           <section className="envelope-scene">
             <h1>{scene.category.title}</h1>
             <Envelope />
-            <p>L&apos;enveloppe, s&apos;il vous plaît</p>
+            <p>{pick(JOKES.screenEnvelope, scene.index)}</p>
           </section>
         )}
-        {scene.kind === "reveal" && <Reveal category={scene.category} tally={state.results[scene.category.id]} />}
+        {scene.kind === "reveal" && <Reveal category={scene.category} index={scene.index} tally={state.results[scene.category.id]} />}
         {scene.kind === "end" && (
           <section className="end">
             <GoldLeaf />
@@ -117,6 +120,7 @@ export function BigScreen() {
             <div>
               <h1>Palmarès</h1>
               <Awards results={state.results} />
+              <p className="aside">{JOKES.screenEnd}</p>
             </div>
           </section>
         )}
@@ -146,7 +150,7 @@ function Controls({ scene, step, connected, move, reset }: {
 
   return (
     <>
-    {!connected && <p className="offline" role="status">Connexion perdue, on réessaie…</p>}
+    {!connected && <p className="offline" role="status">Connexion perdue. {JOKES.offline}</p>}
     <nav
       className="controls"
       data-idle={idle && !confirming}
@@ -226,6 +230,7 @@ function Lobby({ players }: { players: Player[] }) {
         <ul className="guests" aria-label="Invités inscrits">
           {players.map((p) => <li key={p.name} data-dim={!p.online}>{p.name}</li>)}
         </ul>
+        <Quips lines={JOKES.screenLobby} />
       </div>
       <JoinCode />
     </section>
@@ -249,6 +254,7 @@ function Voting({ category, index, players }: { category: Category; index: numbe
             <p className="vote-count" role="status">
               {present.length > 0 && voted === present.length ? "Tout le monde a voté" : `${voted} sur ${present.length} ont voté`}
             </p>
+            {present.length > 0 && <p className="aside">{turnoutJoke(voted, present.length)}</p>}
             <ul className="guests" aria-label="Votants">
               {present.map((p) => <li key={p.name} data-dim={!p.voted}>{p.name}</li>)}
             </ul>
@@ -268,7 +274,7 @@ function Voting({ category, index, players }: { category: Category; index: numbe
   );
 }
 
-function Reveal({ category, tally = {} }: { category: Category; tally?: Tally }) {
+function Reveal({ category, index, tally = {} }: { category: Category; index: number; tally?: Tally }) {
   const shown = useDelayed(DRUMROLL);
   if (!shown) {
     return (
@@ -295,7 +301,7 @@ function Reveal({ category, tally = {} }: { category: Category; tally?: Tally })
             {w.reason && <p>{w.reason}</p>}
           </div>
         ))}
-        {winners.length === 0 && <h1>Personne n&apos;a voté</h1>}
+        {winners.length === 0 && <><h1>Personne n&apos;a voté</h1><p className="aside">{JOKES.noVotes}</p></>}
         {total > 0 && (
           <ol className="ranking">
             {ranking.map((n) => {
@@ -310,6 +316,7 @@ function Reveal({ category, tally = {} }: { category: Category; tally?: Tally })
             })}
           </ol>
         )}
+        {winners.length > 0 && <p className="aside speech">{pick(JOKES.speech, index)}</p>}
       </div>
       {winners.some((w) => w.image) && (
         <div className="winner-photos">

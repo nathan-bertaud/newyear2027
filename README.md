@@ -5,6 +5,7 @@ Les invités votent sur leur téléphone (`/`), le PC affiche la cérémonie et 
 ## Contenu
 
 Tout est dans `src/data/ceremony.ts` : titre, catégories, nominés. Photos dans `public/nomines`.
+Les blagues de l'interface sont à part, dans `src/data/jokes.ts`.
 Ne plus changer les `id` une fois la soirée lancée, les votes y sont rattachés.
 
 ## En local

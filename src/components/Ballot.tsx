@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { EVENT, type Category } from "@/data/ceremony";
+import { JOKES, pick } from "@/data/jokes";
 import { NAME_MAX, type ErrorCode } from "@/lib/protocol";
 import { sceneAt, winnersOf, type Tally } from "@/lib/steps";
 import { useCeremony } from "@/lib/useCeremony";
@@ -9,6 +10,7 @@ import { useDelayed } from "@/lib/useDelayed";
 import { Awards } from "./Awards";
 import { Curtain } from "./Curtain";
 import { Portrait } from "./Portrait";
+import { Quips } from "./Quips";
 import { Seal } from "./Seal";
 import { Statuette } from "./Statuette";
 
@@ -20,7 +22,7 @@ const SPOILER_DELAY = 6000;
 
 const ERRORS: Partial<Record<ErrorCode, string>> = {
   name_invalid: `Il faut un prénom de 1 à ${NAME_MAX} caractères.`,
-  name_taken: "Ce prénom est déjà pris. Ajoutez une initiale.",
+  name_taken: "Ce prénom est déjà pris. Ajoutez une initiale, ou un titre de noblesse.",
   vote_closed: "Trop tard, les votes sont clos.",
 };
 
@@ -54,7 +56,7 @@ export function Ballot() {
       <main className="phone phone-center">
         <Curtain />
         <Statuette />
-        <p>Ouverture des portes…</p>
+        <p>Ouverture des portes… {JOKES.loading}</p>
       </main>
     );
   }
@@ -71,6 +73,7 @@ export function Ballot() {
         <Curtain />
         <Statuette />
         <h1>{EVENT.title}</h1>
+        <p className="aside">{JOKES.dressCode}</p>
         <form className="entry" onSubmit={join}>
           <label htmlFor="name">Votre prénom</label>
           <input
@@ -103,19 +106,21 @@ export function Ballot() {
         <span>{EVENT.title}</span>
         <button className="link" onClick={() => { setName(you.name); setRenaming(true); }}>{you.name}</button>
       </header>
-      {!connected && <p className="offline" role="status">Connexion perdue, on réessaie…</p>}
+      {!connected && <p className="offline" role="status">Connexion perdue. {JOKES.offline}</p>}
 
       {scene.kind === "lobby" && (
         <section className="phone-message">
           <Statuette />
           <h1>Bienvenue, {you.name}</h1>
           <p>Gardez cette page ouverte. Le premier vote s&apos;affichera ici.</p>
+          <Quips lines={JOKES.phoneLobby} />
         </section>
       )}
       {scene.kind === "vote" && (
         <VoteForm
           key={scene.category.id}
           category={scene.category}
+          index={scene.index}
           chosen={you.votes[scene.category.id]}
           disabled={!connected}
           onVote={(nomineeId) => send({ type: "vote", categoryId: scene.category.id, nomineeId })}
@@ -125,6 +130,7 @@ export function Ballot() {
         <section className="phone-message">
           <h1>Les votes sont clos</h1>
           <p>Regardez le grand écran, l&apos;enveloppe arrive.</p>
+          <p className="aside">{pick(JOKES.phoneEnvelope, scene.index)}</p>
           <YourVote category={scene.category} chosen={you.votes[scene.category.id]} />
         </section>
       )}
@@ -132,6 +138,7 @@ export function Ballot() {
         <PhoneReveal
           key={scene.category.id}
           category={scene.category}
+          index={scene.index}
           tally={state.results[scene.category.id]}
           chosen={you.votes[scene.category.id]}
         />
@@ -140,14 +147,16 @@ export function Ballot() {
         <section className="phone-message">
           <h1>Palmarès</h1>
           <Awards results={state.results} />
+          <p className="aside">{JOKES.phoneEnd}</p>
         </section>
       )}
     </main>
   );
 }
 
-function VoteForm({ category, chosen, disabled, onVote }: {
+function VoteForm({ category, index, chosen, disabled, onVote }: {
   category: Category;
+  index: number;
   chosen?: string;
   disabled: boolean;
   onVote: (nomineeId: string) => void;
@@ -177,6 +186,7 @@ function VoteForm({ category, chosen, disabled, onVote }: {
       <p className="ballot-status" role="status">
         {chosen ? "Vote scellé. Vous pouvez encore changer d'avis." : "Touchez un nom pour y poser votre sceau."}
       </p>
+      <p className="aside">{pick(chosen ? JOKES.afterVote : JOKES.beforeVote, index)}</p>
     </section>
   );
 }
@@ -186,13 +196,14 @@ function YourVote({ category, chosen }: { category: Category; chosen?: string })
   return <p className="your-vote">{nominee ? `Votre vote : ${nominee.name}` : "Vous n'avez pas voté."}</p>;
 }
 
-function PhoneReveal({ category, tally, chosen }: { category: Category; tally?: Tally; chosen?: string }) {
+function PhoneReveal({ category, index, tally, chosen }: { category: Category; index: number; tally?: Tally; chosen?: string }) {
   const shown = useDelayed(SPOILER_DELAY);
   if (!shown) {
     return (
       <section className="phone-message">
         <h1>Levez les yeux</h1>
         <p>Ça se passe sur le grand écran.</p>
+        <p className="aside">{pick(JOKES.lookUp, index)}</p>
       </section>
     );
   }
@@ -203,7 +214,7 @@ function PhoneReveal({ category, tally, chosen }: { category: Category; tally?: 
       <p>{category.title}</p>
       {winners.some((w) => w.image) ? winners.map((w) => <Portrait key={w.id} nominee={w} />) : <Statuette />}
       <h1>{winners.map((w) => w.name).join(" et ") || "Personne"}</h1>
-      {chosen && <p>{won ? "Vous aviez voté pour. Bon goût." : "Pas votre choix. La démocratie a parlé."}</p>}
+      {chosen && <p>{pick(won ? JOKES.goodPick : JOKES.badPick, index)}</p>}
       <YourVote category={category} chosen={chosen} />
     </section>
   );
