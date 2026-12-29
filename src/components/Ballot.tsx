@@ -122,7 +122,9 @@ export function Ballot() {
           category={scene.category}
           chosen={you.votes[scene.category.id]}
           disabled={!connected}
-          onVote={(nomineeId) => send({ type: "vote", categoryId: scene.category.id, nomineeId })}
+          onVote={(nomineeId) => {
+            if (send({ type: "vote", categoryId: scene.category.id, nomineeId })) navigator.vibrate?.(18);
+          }}
         />
       )}
       {scene.kind === "envelope" && (
@@ -160,7 +162,7 @@ function VoteForm({ category, chosen, disabled, onVote }: {
   onVote: (nomineeId: string) => void;
 }) {
   return (
-    <section className="card ballot">
+    <section className="ballot">
       <h1>{category.title}</h1>
       <p>{category.question}</p>
       <div className="choices">

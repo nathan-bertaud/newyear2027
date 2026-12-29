@@ -8,6 +8,7 @@ import type { Player } from "@/lib/protocol";
 import { LAST_STEP, sceneAt, winnersOf, type Scene, type Tally } from "@/lib/steps";
 import { useCeremony } from "@/lib/useCeremony";
 import { useDelayed } from "@/lib/useDelayed";
+import { useWakeLock } from "@/lib/useWakeLock";
 import { Awards } from "./Awards";
 import { Curtain } from "./Curtain";
 import { Envelope } from "./Envelope";
@@ -32,6 +33,7 @@ function nextLabel(scene: Scene) {
 }
 
 export function BigScreen() {
+  useWakeLock();
   const codeRef = useRef("");
   const [code, setCode] = useState("");
   const { state, isHost, error, connected, send, clearError } = useCeremony(() => {
