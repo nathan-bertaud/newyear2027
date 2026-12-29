@@ -120,7 +120,6 @@ export function Ballot() {
         <VoteForm
           key={scene.category.id}
           category={scene.category}
-          index={scene.index}
           chosen={you.votes[scene.category.id]}
           disabled={!connected}
           onVote={(nomineeId) => send({ type: "vote", categoryId: scene.category.id, nomineeId })}
@@ -154,9 +153,8 @@ export function Ballot() {
   );
 }
 
-function VoteForm({ category, index, chosen, disabled, onVote }: {
+function VoteForm({ category, chosen, disabled, onVote }: {
   category: Category;
-  index: number;
   chosen?: string;
   disabled: boolean;
   onVote: (nomineeId: string) => void;
@@ -186,7 +184,6 @@ function VoteForm({ category, index, chosen, disabled, onVote }: {
       <p className="ballot-status" role="status">
         {chosen ? "Vote scellé. Vous pouvez encore changer d'avis." : "Touchez un nom pour y poser votre sceau."}
       </p>
-      <p className="aside">{pick(chosen ? JOKES.afterVote : JOKES.beforeVote, index)}</p>
     </section>
   );
 }

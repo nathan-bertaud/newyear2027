@@ -29,18 +29,6 @@ export const JOKES = {
   ],
 
   /** Par catégorie, sur le téléphone. */
-  beforeVote: [
-    "Votre conscience vous regarde. Vos voisins aussi.",
-    "Voter au hasard est une stratégie respectable.",
-    "Aucune compétence requise, comme pour un vrai jury.",
-    "Prenez votre temps. Enfin, pas trop, il y a un dessert.",
-  ],
-  afterVote: [
-    "Cire garantie sans abeille maltraitée.",
-    "Un vote digne d'un grand critique. Ou d'un second verre.",
-    "Votre secret sera gardé jusqu'au prochain apéro.",
-    "Le jury salue votre audace.",
-  ],
   phoneEnvelope: [
     "Prenez un air détaché, la caméra vous filme peut-être.",
     "Il est trop tard pour corrompre qui que ce soit.",
@@ -77,20 +65,8 @@ export const JOKES = {
     "Merci de rendre le trophée avant de partir. Oui, vraiment.",
   ],
 
-  /** Sous le compteur de votes. */
-  turnoutNone: "Ne vous bousculez pas.",
-  turnoutSome: "On ne dénonce personne, mais les noms sont là.",
-  turnoutLast: "Plus qu'une personne. Tout le monde la regarde.",
-  turnoutAll: "Même les indécis.",
-
   screenEnd: "Aucun nominé n'a été blessé pendant cette cérémonie. À part dans son orgueil.",
   phoneEnd: "Vous pouvez lâcher ce téléphone et reprendre une activité mondaine.",
 };
 
 export const pick = (lines: string[], index: number) => lines[index % lines.length];
-
-export function turnoutJoke(voted: number, present: number) {
-  if (voted === 0) return JOKES.turnoutNone;
-  if (voted === present) return JOKES.turnoutAll;
-  return present - voted === 1 ? JOKES.turnoutLast : JOKES.turnoutSome;
-}

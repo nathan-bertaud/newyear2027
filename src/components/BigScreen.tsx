@@ -3,7 +3,7 @@
 import QRCode from "qrcode";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { CATEGORIES, EVENT, type Category } from "@/data/ceremony";
-import { JOKES, pick, turnoutJoke } from "@/data/jokes";
+import { JOKES, pick } from "@/data/jokes";
 import type { Player } from "@/lib/protocol";
 import { LAST_STEP, sceneAt, winnersOf, type Scene, type Tally } from "@/lib/steps";
 import { useCeremony } from "@/lib/useCeremony";
@@ -254,7 +254,6 @@ function Voting({ category, index, players }: { category: Category; index: numbe
             <p className="vote-count" role="status">
               {present.length > 0 && voted === present.length ? "Tout le monde a voté" : `${voted} sur ${present.length} ont voté`}
             </p>
-            {present.length > 0 && <p className="aside">{turnoutJoke(voted, present.length)}</p>}
             <ul className="guests" aria-label="Votants">
               {present.map((p) => <li key={p.name} data-dim={!p.voted}>{p.name}</li>)}
             </ul>

@@ -96,7 +96,6 @@ button:disabled { cursor: default; opacity: .45; }
 /* Blagues : en retrait, jamais à la place d'une consigne */
 .aside, .quips { color: var(--gold-light); text-wrap: balance; }
 .quips { min-height: 2.8em; animation: rise 1.2s var(--settle) both; }
-.card .aside { color: #6b4a1c; }
 .lobby-guests .quips { margin-top: .8em; color: var(--ivory); }
 .end .aside, .speech { margin-top: 1.6em; }
 .speech { animation: rise 1.4s 4.2s var(--settle) both; }
