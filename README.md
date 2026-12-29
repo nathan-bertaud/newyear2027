@@ -28,7 +28,7 @@ npx wrangler secret put HOST_CODE
 
 Sans `HOST_CODE`, personne ne peut prendre la main sur la régie.
 
-Depuis GitHub (Workers Builds) : commande de build `npx opennextjs-cloudflare build`, commande de déploiement `npx opennextjs-cloudflare deploy`.
+Depuis GitHub (Workers Builds) : chaque push sur `main` redéploie le site, avec les commandes par défaut de Cloudflare (`npm run build` et `npx wrangler deploy`). Le Worker s'appelle `happynewyear2027`.
 
 ## Le soir même
 
