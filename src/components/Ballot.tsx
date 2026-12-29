@@ -7,7 +7,9 @@ import { sceneAt, winnersOf, type Tally } from "@/lib/steps";
 import { useCeremony } from "@/lib/useCeremony";
 import { useDelayed } from "@/lib/useDelayed";
 import { Awards } from "./Awards";
+import { Curtain } from "./Curtain";
 import { Portrait } from "./Portrait";
+import { Seal } from "./Seal";
 import { Statuette } from "./Statuette";
 
 const TOKEN_KEY = "oscars.token";
@@ -50,6 +52,7 @@ export function Ballot() {
   if (!state) {
     return (
       <main className="phone phone-center">
+        <Curtain />
         <Statuette />
         <p>Ouverture des portes…</p>
       </main>
@@ -65,9 +68,10 @@ export function Ballot() {
   if (!you || renaming) {
     return (
       <main className="phone phone-center">
+        <Curtain />
         <Statuette />
         <h1>{EVENT.title}</h1>
-        <form className="paper join" onSubmit={join}>
+        <form className="entry" onSubmit={join}>
           <label htmlFor="name">Votre prénom</label>
           <input
             id="name"
@@ -94,6 +98,7 @@ export function Ballot() {
 
   return (
     <main className="phone">
+      <Curtain open />
       <header className="phone-head">
         <span>{EVENT.title}</span>
         <button className="link" onClick={() => { setName(you.name); setRenaming(true); }}>{you.name}</button>
@@ -148,7 +153,7 @@ function VoteForm({ category, chosen, disabled, onVote }: {
   onVote: (nomineeId: string) => void;
 }) {
   return (
-    <section className="paper ballot">
+    <section className="card ballot">
       <h1>{category.title}</h1>
       <p>{category.question}</p>
       <div className="choices">
@@ -165,12 +170,12 @@ function VoteForm({ category, chosen, disabled, onVote }: {
               <strong>{nominee.name}</strong>
               {nominee.reason && <small>{nominee.reason}</small>}
             </span>
-            <span className="tick" aria-hidden />
+            <span className="seal-slot" aria-hidden>{chosen === nominee.id && <Seal />}</span>
           </button>
         ))}
       </div>
       <p className="ballot-status" role="status">
-        {chosen ? "Vote enregistré. Vous pouvez encore changer d'avis." : "Touchez un nom pour voter."}
+        {chosen ? "Vote scellé. Vous pouvez encore changer d'avis." : "Touchez un nom pour y poser votre sceau."}
       </p>
     </section>
   );
@@ -196,7 +201,7 @@ function PhoneReveal({ category, tally, chosen }: { category: Category; tally?: 
   return (
     <section className="phone-message">
       <p>{category.title}</p>
-      {winners.map((w) => <Portrait key={w.id} nominee={w} />)}
+      {winners.some((w) => w.image) ? winners.map((w) => <Portrait key={w.id} nominee={w} />) : <Statuette />}
       <h1>{winners.map((w) => w.name).join(" et ") || "Personne"}</h1>
       {chosen && <p>{won ? "Vous aviez voté pour. Bon goût." : "Pas votre choix. La démocratie a parlé."}</p>}
       <YourVote category={category} chosen={chosen} />

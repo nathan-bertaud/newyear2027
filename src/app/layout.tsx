@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Jost, Limelight } from "next/font/google";
+import { Italiana, Jost } from "next/font/google";
 import { EVENT } from "@/data/ceremony";
 import "./globals.css";
 
-const display = Limelight({ weight: "400", subsets: ["latin"], variable: "--font-display" });
+const display = Italiana({ weight: "400", subsets: ["latin"], variable: "--font-display" });
 const body = Jost({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-export const viewport: Viewport = { themeColor: "#4b0813" };
+export const viewport: Viewport = { themeColor: "#0d0506" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

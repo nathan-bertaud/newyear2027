@@ -1,14 +1,16 @@
 "use client";
 
 import QRCode from "qrcode";
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { CATEGORIES, EVENT, type Category } from "@/data/ceremony";
 import type { Player } from "@/lib/protocol";
 import { LAST_STEP, sceneAt, winnersOf, type Scene, type Tally } from "@/lib/steps";
 import { useCeremony } from "@/lib/useCeremony";
 import { useDelayed } from "@/lib/useDelayed";
 import { Awards } from "./Awards";
-import { Confetti } from "./Confetti";
+import { Curtain } from "./Curtain";
+import { Envelope } from "./Envelope";
+import { GoldLeaf } from "./GoldLeaf";
 import { Portrait } from "./Portrait";
 import { Statuette } from "./Statuette";
 
@@ -67,7 +69,7 @@ export function BigScreen() {
     return () => window.removeEventListener("keydown", onKey);
   }, [move]);
 
-  if (!state) return <main className="screen screen-center"><p>Ouverture des portes…</p></main>;
+  if (!state) return <main className="screen screen-center"><Curtain /><p>Ouverture des portes…</p></main>;
 
   if (!isHost) {
     const submit = (event: FormEvent) => {
@@ -78,8 +80,10 @@ export function BigScreen() {
     };
     return (
       <main className="screen screen-center">
-        <form className="paper join" onSubmit={submit}>
-          <h1>Régie</h1>
+        <Curtain />
+        <Statuette />
+        <h1>Régie</h1>
+        <form className="entry" onSubmit={submit}>
           <label htmlFor="code">Code de la régie</label>
           <input id="code" type="password" value={code} onChange={(e) => setCode(e.target.value)} required autoFocus />
           {error === "bad_code" && <p className="form-error" role="alert">Ce code ne correspond pas.</p>}
@@ -92,7 +96,9 @@ export function BigScreen() {
   const scene = sceneAt(step);
 
   return (
-    <main className="screen">
+    <main className="screen" data-scene={scene.kind}>
+      <Curtain open={scene.kind === "vote" || scene.kind === "reveal" || scene.kind === "end"} />
+      <div className="spot" aria-hidden />
       <div className="stage" key={step}>
         {scene.kind === "lobby" && <Lobby players={state.players} />}
         {scene.kind === "vote" && <Voting category={scene.category} index={scene.index} players={state.players} />}
@@ -100,13 +106,13 @@ export function BigScreen() {
           <section className="envelope-scene">
             <h1>{scene.category.title}</h1>
             <Envelope />
-            <p>L&apos;enveloppe, s&apos;il vous plaît.</p>
+            <p>L&apos;enveloppe, s&apos;il vous plaît</p>
           </section>
         )}
         {scene.kind === "reveal" && <Reveal category={scene.category} tally={state.results[scene.category.id]} />}
         {scene.kind === "end" && (
           <section className="end">
-            <Confetti />
+            <GoldLeaf />
             <Statuette />
             <div>
               <h1>Palmarès</h1>
@@ -134,11 +140,20 @@ function Controls({ scene, step, connected, move, reset }: {
   reset: () => void;
 }) {
   const [confirming, setConfirming] = useState(false);
+  const idle = useIdleMouse();
   const fullscreen = () =>
     document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 
   return (
-    <nav className="controls" aria-label="Régie">
+    <>
+    {!connected && <p className="offline" role="status">Connexion perdue, on réessaie…</p>}
+    <nav
+      className="controls"
+      data-idle={idle && !confirming}
+      aria-label="Régie"
+      // Rend le clavier à la cérémonie après un clic souris.
+      onClick={(e) => e.detail > 0 && e.target instanceof HTMLElement && e.target.blur()}
+    >
       {confirming ? (
         <>
           <span>Effacer tous les votes et les inscrits ?</span>
@@ -151,11 +166,36 @@ function Controls({ scene, step, connected, move, reset }: {
           <button onClick={fullscreen}>Plein écran</button>
         </>
       )}
-      <span className="controls-status" role="status">{connected ? "" : "Connexion perdue, on réessaie…"}</span>
+      <span className="controls-gap" />
       <button onClick={() => move(-1)} disabled={step === 0 || !connected}>Retour</button>
       <button className="btn" onClick={() => move(1)} disabled={step === LAST_STEP || !connected}>{nextLabel(scene)}</button>
     </nav>
+    </>
   );
+}
+
+/** Vrai après 3 s sans bouger la souris : les commandes quittent l'écran. */
+function useIdleMouse() {
+  const [idle, setIdle] = useState(false);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const wake = () => {
+      setIdle(false);
+      clearTimeout(timer);
+      timer = setTimeout(() => setIdle(true), 3000);
+    };
+    wake();
+    window.addEventListener("pointermove", wake);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("pointermove", wake);
+    };
+  }, []);
+  useEffect(() => {
+    document.documentElement.classList.toggle("idle", idle);
+    return () => document.documentElement.classList.remove("idle");
+  }, [idle]);
+  return idle;
 }
 
 function JoinCode() {
@@ -163,7 +203,7 @@ function JoinCode() {
   const [host, setHost] = useState("");
   useEffect(() => {
     setHost(window.location.host);
-    QRCode.toString(window.location.origin, { type: "svg", margin: 1, color: { dark: "#24100f", light: "#f6ead0" } }).then(setSvg);
+    QRCode.toString(window.location.origin, { type: "svg", margin: 1, color: { dark: "#1b0a0b", light: "#f3ebdd" } }).then(setSvg);
   }, []);
   return (
     <figure className="qr">
@@ -176,14 +216,16 @@ function JoinCode() {
 function Lobby({ players }: { players: Player[] }) {
   return (
     <section className="lobby">
-      <Statuette />
-      <div className="lobby-title">
-        <h1>{EVENT.title}</h1>
-        <p>{EVENT.subtitle}</p>
+      <h1 aria-label={EVENT.title}>
+        <span>{EVENT.titleParts[0]}</span>
+        <Statuette />
+        <span>{EVENT.titleParts[1]}</span>
+      </h1>
+      <div className="lobby-guests">
+        <p>{players.length === 0 ? "Scannez le code pour prendre place" : "Dans la salle"}</p>
         <ul className="guests" aria-label="Invités inscrits">
-          {players.map((p) => <li key={p.name} data-online={p.online}>{p.name}</li>)}
+          {players.map((p) => <li key={p.name} data-dim={!p.online}>{p.name}</li>)}
         </ul>
-        {players.length === 0 && <p className="hint">Scannez le code pour prendre place.</p>}
       </div>
       <JoinCode />
     </section>
@@ -193,44 +235,36 @@ function Lobby({ players }: { players: Player[] }) {
 function Voting({ category, index, players }: { category: Category; index: number; players: Player[] }) {
   const voted = players.filter((p) => p.voted).length;
   // Un absent qui n'a pas voté ne bloque pas le compteur.
-  const expected = players.filter((p) => p.voted || p.online).length;
+  const present = players.filter((p) => p.voted || p.online);
+  const count = category.nominees.length;
   return (
     <section className="voting">
-      <header>
-        <div>
-          <p className="counter">Catégorie {index + 1} sur {CATEGORIES.length}</p>
-          <h1>{category.title}</h1>
-          <p className="question">{category.question}</p>
+      <div className="programme">
+        <p className="counter">Catégorie {index + 1} sur {CATEGORIES.length}</p>
+        <h1>{category.title}</h1>
+        <p className="question">{category.question}</p>
+        <div className="turnout">
+          <JoinCode />
+          <div>
+            <p className="vote-count" role="status">
+              {present.length > 0 && voted === present.length ? "Tout le monde a voté" : `${voted} sur ${present.length} ont voté`}
+            </p>
+            <ul className="guests" aria-label="Votants">
+              {present.map((p) => <li key={p.name} data-dim={!p.voted}>{p.name}</li>)}
+            </ul>
+          </div>
         </div>
-        <JoinCode />
-      </header>
-      <ul className="nominees">
+      </div>
+      <ul className="nominees" style={{ "--cols": count > 5 ? Math.ceil(count / 2) : count } as CSSProperties}>
         {category.nominees.map((n) => (
-          <li key={n.id} className="paper">
+          <li key={n.id}>
             <Portrait nominee={n} />
             <strong>{n.name}</strong>
             {n.reason && <span>{n.reason}</span>}
           </li>
         ))}
       </ul>
-      <footer>
-        <p className="vote-count" role="status">
-          {expected > 0 && voted === expected ? "Tout le monde a voté" : `${voted} sur ${expected} ont voté`}
-        </p>
-        <ul className="guests" aria-label="Votants">
-          {players.filter((p) => p.voted || p.online).map((p) => <li key={p.name} data-voted={p.voted}>{p.name}</li>)}
-        </ul>
-      </footer>
     </section>
-  );
-}
-
-function Envelope({ open = false }: { open?: boolean }) {
-  return (
-    <div className="envelope" data-open={open} aria-hidden>
-      <span className="envelope-flap" />
-      <span className="envelope-seal">★</span>
-    </div>
   );
 }
 
@@ -239,9 +273,8 @@ function Reveal({ category, tally = {} }: { category: Category; tally?: Tally })
   if (!shown) {
     return (
       <section className="envelope-scene">
-        <h1>Et l&apos;Oscar est décerné à…</h1>
+        <h1>Et l&apos;Oscar est décerné à</h1>
         <Envelope open />
-        <p>{category.title}</p>
       </section>
     );
   }
@@ -252,31 +285,36 @@ function Reveal({ category, tally = {} }: { category: Category; tally?: Tally })
 
   return (
     <section className="reveal">
-      {winners.length > 0 && <Confetti />}
-      <p className="counter">{category.title}{winners.length > 1 && ", ex æquo"}</p>
-      <div className="winners">
+      {winners.length > 0 && <GoldLeaf />}
+      <Statuette />
+      <div className="verdict">
+        <p className="counter">{category.title}{winners.length > 1 && ", ex æquo"}</p>
         {winners.map((w) => (
           <div key={w.id} className="winner">
-            <Portrait nominee={w} />
             <h1>{w.name}</h1>
             {w.reason && <p>{w.reason}</p>}
           </div>
         ))}
         {winners.length === 0 && <h1>Personne n&apos;a voté</h1>}
+        {total > 0 && (
+          <ol className="ranking">
+            {ranking.map((n) => {
+              const votes = tally[n.id] ?? 0;
+              return (
+                <li key={n.id}>
+                  <span>{n.name}</span>
+                  <span className="bar"><i style={{ width: `${(votes / total) * 100}%` }} /></span>
+                  <span>{votes} vote{votes > 1 ? "s" : ""}</span>
+                </li>
+              );
+            })}
+          </ol>
+        )}
       </div>
-      {total > 0 && (
-        <ol className="ranking">
-          {ranking.map((n) => {
-            const votes = tally[n.id] ?? 0;
-            return (
-              <li key={n.id}>
-                <span>{n.name}</span>
-                <span className="bar"><i style={{ width: `${(votes / total) * 100}%` }} /></span>
-                <span>{votes} vote{votes > 1 ? "s" : ""}</span>
-              </li>
-            );
-          })}
-        </ol>
+      {winners.some((w) => w.image) && (
+        <div className="winner-photos">
+          {winners.filter((w) => w.image).map((w) => <Portrait key={w.id} nominee={w} />)}
+        </div>
       )}
     </section>
   );

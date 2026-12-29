@@ -6,8 +6,7 @@ export type Nominee = {
   name: string;
   /** Petite phrase sous le nom. */
   reason?: string;
-  emoji?: string;
-  /** Photo dans public/nomines, ex. "/nomines/camille.jpg". Remplace l'emoji. */
+  /** Photo dans public/nomines, ex. "/nomines/camille.jpg". Sans photo : une initiale. */
   image?: string;
 };
 
@@ -20,40 +19,41 @@ export type Category = {
 
 export const EVENT = {
   title: "Les Oscars du Réveillon",
-  subtitle: "Cérémonie 2027",
+  /** Le titre coupé en deux, de part et d'autre de la statuette. */
+  titleParts: ["Les Oscars", "du Réveillon"],
 };
 
 export const CATEGORIES: Category[] = [
   {
     id: "retard",
     title: "Meilleur retard",
-    question: "Qui a dit « j'arrive dans 5 minutes » depuis sa douche ?",
+    question: "Qui a dit « j'arrive dans 5 minutes » depuis sa douche ?",
     nominees: [
-      { id: "camille", name: "Camille", reason: "Pour « je pars, là »", emoji: "🚿" },
-      { id: "sacha", name: "Sacha", reason: "Pour l'apéro rejoint au dessert", emoji: "🍰" },
-      { id: "alix", name: "Alix", reason: "Pour s'être trompé de samedi", emoji: "📅" },
-      { id: "charlie", name: "Charlie", reason: "Toujours en route à cette heure", emoji: "🐌" },
+      { id: "camille", name: "Camille", reason: "Pour « je pars, là »" },
+      { id: "sacha", name: "Sacha", reason: "Pour l'apéro rejoint au dessert" },
+      { id: "alix", name: "Alix", reason: "Pour s'être trompé de samedi" },
+      { id: "charlie", name: "Charlie", reason: "Toujours en route à cette heure" },
     ],
   },
   {
     id: "cuisine",
     title: "Meilleurs effets spéciaux en cuisine",
-    question: "Quel plat a déclenché le détecteur de fumée ?",
+    question: "Quel plat a déclenché le détecteur de fumée ?",
     nominees: [
-      { id: "raclette", name: "La raclette de Lou", reason: "Fumigène inclus", emoji: "🧀" },
-      { id: "gateau", name: "Le gâteau de Sacha", reason: "Texture parpaing", emoji: "🧱" },
-      { id: "pates", name: "Les pâtes d'Alix", reason: "Brûlées, dans l'eau", emoji: "🍝" },
+      { id: "raclette", name: "La raclette de Lou", reason: "Fumigène inclus" },
+      { id: "gateau", name: "Le gâteau de Sacha", reason: "Texture parpaing" },
+      { id: "pates", name: "Les pâtes d'Alix", reason: "Brûlées, dans l'eau" },
     ],
   },
   {
     id: "danse",
     title: "Meilleure chorégraphie involontaire",
-    question: "Quelle chute méritait un ralenti ?",
+    question: "Quelle chute méritait un ralenti ?",
     nominees: [
-      { id: "verglas", name: "Charlie sur le verglas", reason: "Triple boucle, zéro réception", emoji: "⛸️" },
-      { id: "chaise", name: "Lou et la chaise pliante", reason: "La chaise a gagné", emoji: "🪑" },
-      { id: "macarena", name: "Camille, la Macarena", reason: "Un lustre nous a quittés", emoji: "💃" },
-      { id: "trottinette", name: "Alix en trottinette", reason: "Tourné sans doublure", emoji: "🛴" },
+      { id: "verglas", name: "Charlie sur le verglas", reason: "Triple boucle, zéro réception" },
+      { id: "chaise", name: "Lou et la chaise pliante", reason: "La chaise a gagné" },
+      { id: "macarena", name: "Camille, la Macarena", reason: "Un lustre nous a quittés" },
+      { id: "trottinette", name: "Alix en trottinette", reason: "Tourné sans doublure" },
     ],
   },
 ];
