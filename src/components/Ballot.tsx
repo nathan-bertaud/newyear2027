@@ -9,6 +9,7 @@ import { useCeremony } from "@/lib/useCeremony";
 import { useDelayed } from "@/lib/useDelayed";
 import { Awards } from "./Awards";
 import { Curtain } from "./Curtain";
+import { MiniGame } from "./MiniGame";
 import { Portrait } from "./Portrait";
 import { Quips } from "./Quips";
 import { Seal } from "./Seal";
@@ -161,6 +162,8 @@ function VoteForm({ category, chosen, disabled, onVote }: {
   disabled: boolean;
   onVote: (nomineeId: string) => void;
 }) {
+  // Le jeu vit dans le bulletin : il disparaît avec lui dès que les votes sont clos.
+  const [playing, setPlaying] = useState(false);
   return (
     <section className="ballot">
       <h1>{category.title}</h1>
@@ -186,6 +189,8 @@ function VoteForm({ category, chosen, disabled, onVote }: {
       <p className="ballot-status" role="status">
         {chosen ? "Vote scellé. Vous pouvez encore changer d'avis." : "Touchez un nom pour y poser votre sceau."}
       </p>
+      {chosen && <button className="play" onClick={() => setPlaying(true)}>{JOKES.gameButton}</button>}
+      {chosen && playing && <MiniGame onClose={() => setPlaying(false)} />}
     </section>
   );
 }

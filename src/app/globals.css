@@ -172,6 +172,19 @@ button:disabled { cursor: default; opacity: .45; }
 .choice[aria-pressed="true"] .seal-slot { border-color: transparent; }
 .seal-slot .seal { width: 60px; margin: -6px; animation: stamp .45s cubic-bezier(.3, 0, .2, 1) both; }
 
+/* Mini-jeu */
+.play { display: block; min-height: 48px; margin: 1rem auto 0; padding: 0 1.4rem; border: 1px solid rgb(244 222 176 / .55); border-radius: 99px; background: rgb(255 240 216 / .1); color: var(--gold-light); animation: rise .7s var(--settle) both; }
+.play:active { scale: .97; }
+.game { width: min(100vw - 1.2rem, 32rem); max-width: none; margin: auto; padding: .4rem; border: 1px solid rgb(255 236 204 / .3); border-radius: 28px; background: linear-gradient(145deg, rgb(255 238 212 / .22), rgb(255 238 212 / .07)), rgb(26 7 10 / .62); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: inset 0 1px 0 rgb(255 248 232 / .42), 0 30px 70px rgb(0 0 0 / .6); color: var(--ivory); animation: deal .6s var(--settle) both; }
+.game::backdrop { background: rgb(10 2 4 / .6); }
+.game header { display: flex; justify-content: space-between; align-items: center; padding: .1rem .9rem .3rem; font-variant-numeric: tabular-nums; }
+.game header strong { display: inline-block; min-width: 3.6em; font-size: 1.25rem; font-weight: 500; color: var(--gold-light); }
+.game-stage { position: relative; height: min(58dvh, 340px); overflow: hidden; border-radius: 22px; background: radial-gradient(ellipse 80% 90% at 50% 0, #4a1a18, #12060a); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
+.game canvas { display: block; width: 100%; height: 100%; }
+.game-message { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; padding: 1rem 1.5rem 3.5rem; background: rgb(18 5 8 / .72); text-align: center; text-wrap: balance; animation: rise .5s var(--settle) both; }
+.game-message h2 { font-family: var(--display); font-weight: 400; font-size: 2.1rem; line-height: 1.1; }
+.game-cue { color: var(--gold-light); font-weight: 500; }
+
 /* Grand écran : tout suit --u pour remplir la télé sans déborder. */
 .screen { --u: min(1vw, 1.78vh); position: relative; min-height: 100dvh; font-size: calc(var(--u) * 1.55); }
 .screen .portrait { font-size: calc(var(--u) * 9); }

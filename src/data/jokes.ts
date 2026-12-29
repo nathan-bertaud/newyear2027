@@ -29,6 +29,15 @@ export const JOKES = {
   ],
 
   /** Par catégorie, sur le téléphone. */
+  gameButton: "Patienter en courant",
+  gameIntro: "Traversez le tapis rouge sans renverser le champagne.",
+  gameOver: [
+    "Chute élégante. Les photographes ont tout eu.",
+    "Vous venez d'embrasser le tapis rouge. Littéralement.",
+    "La statuette nie toute responsabilité.",
+    "Cascade réalisée sans doublure, et ça se voit.",
+    "Le champagne va bien. C'est l'essentiel.",
+  ],
   phoneEnvelope: [
     "Prenez un air détaché, la caméra vous filme peut-être.",
     "Il est trop tard pour corrompre qui que ce soit.",
