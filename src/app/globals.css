@@ -38,7 +38,9 @@ body::before {
 h1 { font-family: var(--display); font-weight: 400; line-height: 1.04; text-wrap: balance; }
 ul, ol { list-style: none; padding: 0; }
 button, input { font: inherit; color: inherit; }
-button { cursor: pointer; touch-action: manipulation; }
+button { cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+button, input { -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--gold); color: var(--ink); }
 button:disabled { cursor: default; opacity: .45; }
 :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
 
@@ -132,6 +134,8 @@ button:disabled { cursor: default; opacity: .45; }
 .ballot > p { margin: .7rem auto 0; max-width: 28ch; text-wrap: balance; }
 .choices { margin: 1.3rem 0 .4rem; }
 .choice { display: flex; align-items: center; gap: .9rem; width: 100%; padding: .7rem 0; border: 0; border-top: 1px solid rgb(139 103 49 / .45); background: none; text-align: left; }
+.choice { transition: background .25s; }
+.choice:active:not(:disabled) { background: linear-gradient(90deg, transparent, rgb(217 186 127 / .4) 20% 80%, transparent); }
 .choice:last-child { border-bottom: 1px solid rgb(139 103 49 / .45); }
 .choice .portrait { width: 46px; height: 60px; font-size: 1.7rem; }
 .choice-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
