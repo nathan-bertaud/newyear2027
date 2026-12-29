@@ -14,8 +14,11 @@ const KINDS = Object.keys(SIZES) as Kind[];
 const GRAVITY = 2700;
 const HELD_GRAVITY = 1700;
 const JUMP = 830;
-const START_SPEED = 270;
-const MAX_SPEED = 640;
+const START_SPEED = 330;
+const MAX_SPEED = 780;
+const ACCELERATION = 13;
+/** Distance à partir de laquelle deux obstacles peuvent se suivre collés. */
+const DOUBLES_FROM = 120;
 const RUNNER = { x: 44, w: 26, h: 66 };
 const METERS_PER_PX = 0.02;
 
@@ -171,7 +174,7 @@ export function startRun(canvas: HTMLCanvasElement, onScore: (m: number) => void
   const tick = (now: number) => {
     const dt = Math.min(0.034, (now - last) / 1000);
     last = now;
-    speed = Math.min(MAX_SPEED, speed + 7.5 * dt);
+    speed = Math.min(MAX_SPEED, speed + ACCELERATION * dt);
     distance += speed * dt;
 
     if (y > 0 || vy > 0) {
@@ -185,9 +188,14 @@ export function startRun(canvas: HTMLCanvasElement, onScore: (m: number) => void
     nextGap -= speed * dt;
     if (nextGap <= 0) {
       const kind = KINDS[Math.floor(Math.random() * KINDS.length)];
-      obstacles.push({ kind, x: W + 20, w: SIZES[kind][0], h: SIZES[kind][1] });
+      const [w, h] = SIZES[kind];
+      obstacles.push({ kind, x: W + 20, w, h });
+      if (distance * METERS_PER_PX > DOUBLES_FROM && Math.random() < 0.3) {
+        obstacles.push({ kind: "popcorn", x: W + 24 + w, w: SIZES.popcorn[0], h: SIZES.popcorn[1] });
+        nextGap += w;
+      }
       // Toujours de quoi retomber et repartir.
-      nextGap = speed * (0.95 + Math.random() * 0.9) + 60;
+      nextGap += speed * (0.78 + Math.random() * 0.7) + 40;
     }
 
     const meters = Math.floor(distance * METERS_PER_PX);
