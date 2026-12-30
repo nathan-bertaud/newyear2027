@@ -155,7 +155,7 @@ export const sadTrombone = () =>
 export const clapSound = () =>
   play((ac, out, at) => {
     for (let t = 0; t < 1.5; t += 0.09 + Math.random() * 0.08) {
-      hiss(ac, out, at + t, 0.08 + Math.random() * 0.04, 0.26 * (1 - t / 1.7), "bandpass", 900 + Math.random() * 1000);
+      hiss(ac, out, at + t, 0.08 + Math.random() * 0.04, 1.7 * (1 - t / 1.7), "bandpass", 900 + Math.random() * 1000);
     }
   });
 

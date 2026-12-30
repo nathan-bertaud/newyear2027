@@ -5,13 +5,14 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { CATEGORIES, EVENT, type Category } from "@/data/ceremony";
 import { JOKES, pick } from "@/data/jokes";
 import type { Player } from "@/lib/protocol";
-import { LAST_STEP, namesOf, paceOf, sceneAt, sharesName, winnersOf, type Scene, type Tally } from "@/lib/steps";
+import { LAST_STEP, LETTER, namesOf, nomineesAt, paceOf, QUESTION_AT, sceneAt, sharesName, winnersOf, type Scene, type Tally } from "@/lib/steps";
 import { useHost } from "@/lib/useHost";
 import { duck, setAmbience } from "@/lib/music";
 import { drumroll, fanfare, readMuted, sadTrombone, setMuted, unlockSound } from "@/lib/sound";
 import { useDelayed } from "@/lib/useDelayed";
 import { useWakeLock } from "@/lib/useWakeLock";
 import { Applause } from "./Applause";
+import { Typed } from "./Typed";
 import { Awards } from "./Awards";
 import { Curtain } from "./Curtain";
 import { Envelope } from "./Envelope";
@@ -27,6 +28,8 @@ import { preloadTrophy, Trophy } from "./Trophy";
 
 // À garder en phase avec les animations de .opening et du rideau dans globals.css.
 const DRUMROLL = 3600;
+/** Secondes entre le nom et sa raison. */
+const REASON_AT = 1.9;
 /** Le fond musical attend la fin de la fanfare, que le discours enchaîne. */
 const FANFARE = 10_500;
 const TROMBONE = 4000;
@@ -269,7 +272,7 @@ function Voting({ category, players, closed }: { category: Category; players: Pl
     <section className="voting">
       <div className="programme">
         <h1>{category.title}</h1>
-        <p className="question">{category.question}</p>
+        <Typed className="question" text={category.question} delay={QUESTION_AT} />
         <div className="turnout">
           <JoinCode />
           <div>
@@ -289,7 +292,7 @@ function Voting({ category, players, closed }: { category: Category; players: Pl
           </div>
         </div>
       </div>
-      <ul className="nominees" style={{ "--cols": count > 5 ? 2 : 1, "--pace": `${paceOf(count)}s` } as CSSProperties}>
+      <ul className="nominees" style={{ "--cols": count > 5 ? 2 : 1, "--pace": `${paceOf(count)}s`, "--start": `${nomineesAt(category)}s` } as CSSProperties}>
         {category.nominees.map((n, i) => (
           <li key={n.id} style={{ "--i": i } as CSSProperties}>
             <strong>{n.name}</strong>
@@ -328,6 +331,8 @@ function Reveal({ category, index, tally = {} }: { category: Category; index: nu
     );
   }
 
+  // Les votes attendent que la raison la plus longue soit écrite.
+  const votesAt = REASON_AT + Math.max(0, ...winners.map((w) => w.reason?.length ?? 0)) * LETTER + 0.8;
   const total = Object.values(tally).reduce((a, b) => a + b, 0);
   const ranking = [...category.nominees].sort((a, b) => (tally[b.id] ?? 0) - (tally[a.id] ?? 0));
 
@@ -338,12 +343,12 @@ function Reveal({ category, index, tally = {} }: { category: Category; index: nu
     <section className="reveal">
       {hasWinner && <div className="rays" aria-hidden />}
       <Trophy id={category.statuette} />
-      <div className="verdict">
+      <div className="verdict" style={{ "--votes-at": `${votesAt}s` } as CSSProperties}>
         <p className="counter">{category.title}{names.length > 1 && ", ex æquo"}</p>
         {names.map((name) => (
           <div key={name} className="winner">
             <GoldName name={name} />
-            {winners.map((w) => w.name === name && w.reason && <p key={w.id}>{w.reason}</p>)}
+            {winners.map((w) => w.name === name && w.reason && <Typed key={w.id} text={w.reason} delay={REASON_AT} />)}
           </div>
         ))}
         {winners.length === 0 && <><h1>Personne n&apos;a voté</h1><p className="aside">{JOKES.noVotes}</p></>}

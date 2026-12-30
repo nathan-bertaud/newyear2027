@@ -120,7 +120,7 @@ button:disabled { cursor: default; opacity: .45; }
 .quips { min-height: 2.8em; animation: rise 1.2s var(--settle) both; }
 .lobby-guests .quips { margin-top: .8em; color: var(--ivory); }
 .end .aside, .speech { margin-top: 1.6em; }
-.speech { animation: rise 1.4s 4.2s var(--settle) both; }
+.speech { animation: rise 1.4s calc(var(--votes-at) + 1s) var(--settle) both; }
 
 /* Sceau */
 .seal { display: block; width: 100%; filter: drop-shadow(0 3px 4px rgb(40 5 8 / .5)); }
@@ -251,7 +251,7 @@ button:disabled { cursor: default; opacity: .45; }
 .turnout .guests { max-height: 6.25em; overflow: hidden; font-family: inherit; font-size: .9em; }
 .nominees { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: calc(var(--u) * 1.3) calc(var(--u) * 1.6); }
 /* Un nominé à la fois : le bandeau, un reflet, le nom, puis la raison. */
-.nominees li { --at: calc(1.4s + var(--i) * var(--pace)); position: relative; display: flex; flex-direction: column; justify-content: center; min-height: calc(var(--u) * 8.4); padding: calc(var(--u) * 1) calc(var(--u) * 2.4) calc(var(--u) * 1) calc(var(--u) * 3.4); animation: enter 2s var(--at) var(--settle) both; }
+.nominees li { --at: calc(var(--start) + var(--i) * var(--pace)); position: relative; display: flex; flex-direction: column; justify-content: center; min-height: calc(var(--u) * 8.4); padding: calc(var(--u) * 1) calc(var(--u) * 2.4) calc(var(--u) * 1) calc(var(--u) * 3.4); animation: enter 2s var(--at) var(--settle) both; }
 .nominees li::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; box-shadow: 0 0 0 1px var(--gold-light), 0 0 calc(var(--u) * 5) rgb(244 206 130 / .5); pointer-events: none; animation: limelight calc(var(--pace) + .9s) calc(var(--at) + .2s) ease-in-out both; }
 .nominees li::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(112deg, transparent 38%, rgb(255 244 214 / .4) 50%, transparent 62%) 170% 0 / 280% 100% no-repeat; pointer-events: none; animation: sweep 1.9s calc(var(--at) + .5s) ease-in-out both; }
 .nominees strong { font-family: var(--display); font-weight: 400; font-size: calc(var(--u) * 4.2); line-height: 1.05; color: var(--gold-light); overflow-wrap: anywhere; animation: focus 1.4s calc(var(--at) + .8s) var(--settle) both; }
@@ -300,11 +300,12 @@ button:disabled { cursor: default; opacity: .45; }
 .winner { margin-top: .4em; }
 .gold-name .word { display: inline-block; }
 .gold-name i { display: inline-block; padding-bottom: .08em; font-style: normal; background: var(--foil) 0 0 / 320% 100%; background-clip: text; -webkit-background-clip: text; color: transparent; animation: land .9s calc(.45s + var(--i) * 65ms) var(--settle) both, shimmer 2.6s calc(1.6s + var(--i) * 90ms) ease-in-out 3 alternate both; }
-.winner p { margin-top: .3em; font-size: 1.35em; animation: rise 1.4s 1.7s var(--settle) both; }
-.ranking { display: grid; gap: .45em; min-width: min(100%, calc(var(--u) * 42)); margin-top: 1.9em; padding: 1.1em 1.4em; animation: rise 1.4s 3.2s var(--settle) both; }
+.winner p { margin-top: .3em; font-size: 1.35em; }
+.typed { font-style: normal; animation: typed .22s var(--at) ease-out both; }
+.ranking { display: grid; gap: .45em; min-width: min(100%, calc(var(--u) * 42)); margin-top: 1.9em; padding: 1.1em 1.4em; animation: rise 1.4s var(--votes-at) var(--settle) both; }
 .ranking li { display: grid; grid-template-columns: 1.1fr 1fr 4.2em; align-items: center; gap: 1.2em; }
 .bar { height: 1px; background: rgb(217 186 127 / .35); }
-.bar i { display: block; height: 5px; margin-top: -2px; background: var(--foil); transform-origin: 0; animation: grow 1.6s 3.8s var(--glide) both; }
+.bar i { display: block; height: 5px; margin-top: -2px; background: var(--foil); transform-origin: 0; animation: grow 1.6s calc(var(--votes-at) + .6s) var(--glide) both; }
 
 /* Minuit et discours */
 .chip { position: fixed; top: calc(var(--u) * 2); right: max(7vw, calc(var(--u) * 6)); z-index: 5; padding: .45em 1.2em; border: 1px solid rgb(255 236 204 / .3); border-radius: 99px; background: rgb(26 7 10 / .72); font-variant-numeric: tabular-nums; animation: rise 1s var(--settle) both; }
@@ -376,6 +377,7 @@ button:disabled { cursor: default; opacity: .45; }
 .idle, .idle * { cursor: none; }
 
 
+@keyframes typed { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; translate: 0 1.2em; } }
 @keyframes deal { from { opacity: 0; transform: translateY(70px) rotate(-3deg) scale(.96); } }
 @keyframes enter { from { opacity: 0; transform: translateY(2.6em) scale(.95); } }
