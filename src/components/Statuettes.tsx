@@ -10,7 +10,7 @@ const STATUETTES: { id: StatuetteId; title: string; about: string }[] = [
   { id: "fantome", title: "Fantôme", about: "Jamais là" },
   { id: "romance", title: "Romance de l'année", about: "Coin coin" },
   { id: "trainard", title: "Traînard", about: "Le saoulot" },
-  { id: "passion", title: "Passion de con", about: "Vit pour les caméras" },
+  { id: "passion", title: "Passion de con", about: "À fond, et pour rien" },
   { id: "radin", title: "Le radin d'or", about: "Un vrai rat" },
   { id: "arrive", title: "Meilleur « j'arrive »", about: "Encore sous la douche" },
   { id: "rire", title: "Fou rire de l'année", about: "Aux larmes" },
