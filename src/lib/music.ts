@@ -61,7 +61,7 @@ export function duck(level: number) {
   };
 }
 
-/** Canon de Pachelbel, si YouTube ne répond pas. */
+/** Musique du discours, sous la voix. */
 export function startSpeechMusic() {
   const release = duck(0);
   if (ac) {

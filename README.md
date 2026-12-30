@@ -48,6 +48,5 @@ Un vote par navigateur et par catégorie, modifiable jusqu'à la clôture. Les s
 ## Musiques
 
 Kevin MacLeod ([incompetech.com](https://incompetech.com)), sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), volume égalisé et fichiers recompressés :
-« Court of the Queen » et « In Your Arms » en fond, « Canon in D Major » (Pachelbel) en secours pour les discours.
-Le discours joue le thème de fin des Oscars avec le lecteur YouTube (identifiant dans `src/lib/speechMusic.ts`), dans une vignette. Sans réponse de YouTube, le Canon prend le relais.
+« Court of the Queen » et « In Your Arms » en fond, « Canon in D Major » (Pachelbel) pour les discours (`discours.mp3`).
 Pour en changer, remplacer les fichiers de `public/musique`. Le dépôt et le site sont publics : uniquement des morceaux libres.

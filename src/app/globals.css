@@ -293,10 +293,6 @@ button:disabled { cursor: default; opacity: .45; }
 .chip { position: fixed; top: calc(var(--u) * 2); right: max(7vw, calc(var(--u) * 6)); z-index: 5; padding: .45em 1.2em; border: 1px solid rgb(255 236 204 / .3); border-radius: 99px; background: rgb(26 7 10 / .72); font-variant-numeric: tabular-nums; animation: rise 1s var(--settle) both; }
 .chip strong { color: var(--gold-light); font-weight: 500; }
 .chip[data-over="true"] { background: var(--ivory); color: var(--ink); }
-/* Lecteur YouTube : 200 px de haut au minimum, et visible, d'après ses conditions. */
-.theme { position: fixed; right: 1vw; bottom: 1vw; z-index: 5; width: max(267px, calc(var(--u) * 17)); aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--gold); border-radius: 14px; background: #000; box-shadow: 0 14px 40px rgb(0 0 0 / .6); transition: opacity 1.2s; }
-.theme[data-live="false"] { opacity: 0; pointer-events: none; }
-.theme iframe { display: block; width: 100%; height: 100%; border: 0; }
 .midnight { position: fixed; inset: 0; z-index: 7; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle, #4a1417, var(--night) 75%); text-align: center; animation: fade-in .5s both; }
 .midnight > strong { font-family: var(--display); font-weight: 400; font-size: calc(var(--u) * 40); line-height: 1; color: var(--gold-light); animation: count-in 1s var(--settle) both; }
 .midnight h1 { position: relative; font-size: calc(var(--u) * 11); }

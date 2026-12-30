@@ -29,8 +29,6 @@ export function readMuted() {
   return (muted = localStorage.getItem(MUTE_KEY) === "1");
 }
 
-export const isMuted = () => muted;
-
 export function setMuted(value: boolean) {
   muted = value;
   localStorage.setItem(MUTE_KEY, value ? "1" : "0");
