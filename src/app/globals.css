@@ -157,7 +157,7 @@ button:disabled { cursor: default; opacity: .45; }
 .choices:has(.choice:nth-child(6)) .choice { min-height: 44px; padding-block: .3rem; }
 .choice strong { flex: 1; min-width: 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.3rem, 3.4dvh, 1.75rem); line-height: 1.05; overflow-wrap: anywhere; }
 .seal-slot { flex: none; width: calc(var(--face) * .76); height: calc(var(--face) * .76); border: 1px solid rgb(255 236 204 / .38); border-radius: 50%; }
-.choice small { display: block; margin-top: .15em; font-family: var(--font-body), sans-serif; font-size: .95rem; line-height: 1.2; }
+.choice small { display: block; margin-top: .15em; font-family: var(--font-body), sans-serif; font-size: clamp(.78rem, 2.2dvh, .95rem); line-height: 1.15; }
 .choice[aria-pressed="true"] .seal-slot { border-color: transparent; }
 .seal-slot .seal { width: 116%; margin: -8%; animation: stamp .45s cubic-bezier(.3, 0, .2, 1) both; }
 

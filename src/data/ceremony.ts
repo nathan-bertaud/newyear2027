@@ -39,9 +39,9 @@ export const CATEGORIES: Category[] = [
     question: "Le suspense est insoutenable : qui va l'emporter ?",
     nominees: [
       { id: "bracelet", name: "Valentin", reason: "Dans « Le bracelet de l'aquamoundo tient pas »" },
-      { id: "portefeuille", name: "Valentin", reason: "Dans « Le portefeuille a pris son envol »" },
+      { id: "portefeuille", name: "Valentin", reason: "Dans « Le portefeuille a pris son envol » (dans son camion ouvert, aux cuicuites)" },
       { id: "cookeo", name: "Valentin", reason: "Dans « Pas de bol pour ce Cookeo »" },
-      { id: "encore", name: "Valentin", reason: "Dans « Encore un portefeuille envolé »" },
+      { id: "encore", name: "Valentin", reason: "Dans « Encore un portefeuille envolé » (à Center Parcs, cette fois)" },
     ],
   },
   {
