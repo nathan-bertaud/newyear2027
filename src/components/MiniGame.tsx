@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { JOKES, pick } from "@/data/jokes";
+import { actAt } from "@/lib/carpetWorld";
 import { startRun, type Run } from "@/lib/redCarpetRun";
 
 const BEST_KEY = "oscars.record";
@@ -28,6 +29,7 @@ export function MiniGame({ onClose, onRun }: { onClose: () => void; onRun: (mete
   });
   const [score, setScore] = useState(0);
   const [best, setBest] = useState(0);
+  const [record, setRecord] = useState(false);
   const [falls, setFalls] = useState(0);
   const [phase, setPhase] = useState<"ready" | "running" | "over">("ready");
 
@@ -46,13 +48,18 @@ export function MiniGame({ onClose, onRun }: { onClose: () => void; onRun: (mete
     if (!canvas.current || Date.now() - overAt.current < RESTART_GUARD) return;
     run.current?.stop();
     setPhase("running");
-    run.current = startRun(canvas.current, (m) => setScore((meters.current = m)), (m) => {
-      overAt.current = Date.now();
-      navigator.vibrate?.(60);
-      setPhase("over");
-      setFalls((n) => n + 1);
-      setBest(saveBest(m));
-      report.current(m);
+    run.current = startRun(canvas.current, JOKES.gameActs, {
+      onScore: (m) => setScore((meters.current = m)),
+      onSaved: () => navigator.vibrate?.([30, 40, 30]),
+      onOver: (m) => {
+        overAt.current = Date.now();
+        navigator.vibrate?.(60);
+        setPhase("over");
+        setFalls((n) => n + 1);
+        setRecord(m > readBest());
+        setBest(saveBest(m));
+        report.current(m);
+      },
     });
   }, []);
 
@@ -85,8 +92,9 @@ export function MiniGame({ onClose, onRun }: { onClose: () => void; onRun: (mete
         {phase !== "running" && (
           <div className="game-message" role="status">
             <h2>{phase === "ready" ? "La course au buffet" : `${score} mètres`}</h2>
+            {phase === "over" && <p className="game-cue">{record ? "Nouveau record" : JOKES.gameActs[actAt(score)]}</p>}
             <p>{phase === "ready" ? JOKES.gameIntro : pick(JOKES.gameOver, falls - 1)}</p>
-            <p className="game-cue">{phase === "ready" ? "Touchez pour courir, puis pour sauter" : "Touchez pour repartir"}</p>
+            <p className="game-cue">{phase === "ready" ? "Touchez pour sauter, encore une fois en l'air pour rebondir. Vingt coupes ramassées pardonnent une chute." : "Touchez pour repartir"}</p>
           </div>
         )}
       </div>

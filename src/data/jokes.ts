@@ -31,6 +31,8 @@ export const JOKES = {
   /** Par catégorie, sur le téléphone. */
   gameButton: "Patienter en courant",
   gameIntro: "Traversez le tapis rouge sans renverser le champagne.",
+  /** Un nom par acte du jeu, cinq en tout. */
+  gameActs: ["Le tapis rouge", "Les photographes", "Les coulisses", "L'after", "Panne de courant"],
   gameOver: [
     "Chute élégante. Les photographes ont tout eu.",
     "Vous venez d'embrasser le tapis rouge. Littéralement.",
