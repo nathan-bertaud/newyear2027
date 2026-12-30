@@ -6,7 +6,7 @@ float cyl(vec3 p,float r,float h,float e){vec2 d=abs(vec2(length(p.xz),p.y))-vec
 mat2 rot(float a){return mat2(cos(a),-sin(a),sin(a),cos(a));}
 float box3(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
 float tor(vec3 p,float R,float r){return length(vec2(length(p.xy)-R,p.z))-r;}
-// Matières : 1 or, 2 laque noire, 3 émail rouge, 4 lumière.
+// Matières : 1 or, 2 laque noire, 3 émail rouge, 4 lumière, 5 led rouge.
 vec2 add(vec2 a,float d,float m){return d<a.x?vec2(d,m):a;}
 float legs(vec3 p){
   vec3 q=vec3(abs(p.x),p.yz);
@@ -43,7 +43,7 @@ vec2 plinth(vec3 p){
   k=min(k,cyl(p-vec3(0,.0,0),.7,.045,.02));
   return b<k?vec2(b,1.):vec2(k,2.);}
 //FIGURE
-vec3 tint(float m){return m<1.5?vec3(1.,.76,.42):m<2.5?vec3(.05):m<3.5?vec3(.5,.02,.03):vec3(2.,1.4,.7);}
+vec3 tint(float m){return m<1.5?vec3(1.,.76,.42):m<2.5?vec3(.05):m<3.5?vec3(.5,.02,.03):m<4.5?vec3(2.,1.4,.7):vec3(2.,.08,.05);}
 vec3 nor(vec3 p){vec2 e=vec2(.0012,-.0012);return normalize(e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x);}
 float box(vec3 d,vec3 c,vec2 s,float bl){vec3 z=normalize(c),x=normalize(cross(vec3(0,1,0),z)),y=cross(z,x);float w=dot(d,z);if(w<=0.)return 0.;vec2 u=vec2(dot(d,x),dot(d,y))/w;vec2 v=smoothstep(s+bl,s-bl,abs(u));return v.x*v.y;}
 vec3 env(vec3 d){
@@ -71,6 +71,7 @@ vec4 shade(vec2 fc){
   if(t2>0.){vec3 p2=p+l*t2,n2=nor(p2),l2=reflect(l,n2);l2.xz=l2.xz*R;e=env(l2)*tint(map(p2).y)*.8;}
   vec3 c;
   if(m<1.5){c=e*mix(F,vec3(1),fr)+F*F*env(ne)*.28+F*.025;c*=mix(.35,1.,o);}
+  else if(m>4.5){float on=step(fract(.02-turn*.95493),.62);c=mix(vec3(.22,.004,.006),vec3(1.5,.012,.012)+vec3(.5,.16,.12)*pow(max(dot(n,-rd),0.),12.),on);}
   else if(m>3.5){c=vec3(1.,.72,.34)*(1.1+1.2*max(dot(n,-rd),0.));}
   else if(m>2.5){c=vec3(.42,.006,.016)*(.25+env(ne)*1.1)+e*mix(.07,.8,fr);c*=mix(.4,1.,o);}
   else{c=vec3(.007,.005,.006)+e*mix(.05,.8,fr);c*=mix(.4,1.,o);}
