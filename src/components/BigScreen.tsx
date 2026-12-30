@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Form
 import { CATEGORIES, EVENT, type Category } from "@/data/ceremony";
 import { JOKES, pick } from "@/data/jokes";
 import type { Player } from "@/lib/protocol";
-import { LAST_STEP, sceneAt, winnersOf, type Scene, type Tally } from "@/lib/steps";
+import { LAST_STEP, paceOf, sceneAt, winnersOf, type Scene, type Tally } from "@/lib/steps";
 import { useCeremony } from "@/lib/useCeremony";
 import { duck, setAmbience } from "@/lib/music";
 import { drumroll, fanfare, readMuted, sadTrombone, setMuted, unlockSound } from "@/lib/sound";
@@ -316,7 +316,7 @@ function Voting({ category, index, players, closed }: { category: Category; inde
           </div>
         </div>
       </div>
-      <ul className="nominees" style={{ "--cols": count > 5 ? Math.ceil(count / 2) : count, "--pace": count > 5 ? "2.2s" : "3.3s" } as CSSProperties}>
+      <ul className="nominees" style={{ "--cols": count > 5 ? Math.ceil(count / 2) : count, "--pace": `${paceOf(count)}s` } as CSSProperties}>
         {category.nominees.map((n, i) => (
           <li key={n.id} style={{ "--i": i } as CSSProperties}>
             <Portrait nominee={n} />

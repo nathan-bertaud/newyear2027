@@ -14,6 +14,7 @@ function socketUrl() {
 /** `hello` est rejoué à chaque (re)connexion et après une remise à zéro. */
 export function useCeremony(hello: () => ClientMessage | null, onClap?: (name: string) => void) {
   const [state, setState] = useState<PublicState | null>(null);
+  const [stepStartedAt, setStepStartedAt] = useState(0);
   const [you, setYou] = useState<{ name: string; votes: Record<string, string> } | null>(null);
   const [isHost, setIsHost] = useState(false);
   const [error, setError] = useState<ErrorCode | null>(null);
@@ -54,7 +55,10 @@ export function useCeremony(hello: () => ClientMessage | null, onClap?: (name: s
         lastSeen = Date.now();
         if (event.data === "pong") return;
         const msg = JSON.parse(event.data) as ServerMessage;
-        if (msg.type === "state") setState(msg.state);
+        if (msg.type === "state") {
+          setState(msg.state);
+          setStepStartedAt(Date.now() - msg.state.elapsed);
+        }
         else if (msg.type === "clap") clapRef.current?.(msg.name);
         else if (msg.type === "you") {
           setYou({ name: msg.name, votes: msg.votes });
@@ -120,5 +124,5 @@ export function useCeremony(hello: () => ClientMessage | null, onClap?: (name: s
     return true;
   }, []);
 
-  return { state, you, isHost, error, connected, send, clearError: useCallback(() => setError(null), []) };
+  return { state, stepStartedAt, you, isHost, error, connected, send, clearError: useCallback(() => setError(null), []) };
 }

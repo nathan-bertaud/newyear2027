@@ -40,6 +40,11 @@ export const JOKES = {
     "Cascade réalisée sans doublure, et ça se voit.",
     "Le champagne va bien. C'est l'essentiel.",
   ],
+  nominees: [
+    "Applaudissez chaque nom, même celui que vous ne choisirez pas.",
+    "Gardez un visage neutre, surtout si vous êtes cité.",
+    "Le vote s'ouvre juste après. Pas de favoritisme d'ici là.",
+  ],
   phoneEnvelope: [
     "Prenez un air détaché, la caméra vous filme peut-être.",
     "Il est trop tard pour corrompre qui que ce soit.",

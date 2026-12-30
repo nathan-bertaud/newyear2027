@@ -26,6 +26,13 @@ export function revealedCategories(step: number): Category[] {
   return CATEGORIES.filter((_, i) => step >= (i + 1) * KINDS.length);
 }
 
+/** Secondes entre deux nominés sur le grand écran. */
+export const paceOf = (count: number) => (count > 5 ? 2.2 : 3.3);
+
+/** Durée de la présentation, en ms : départ à 1,4 s et 3 s pour le dernier, comme .nominees dans globals.css. */
+export const presentationOf = ({ nominees }: Category) =>
+  (1.4 + (nominees.length - 1) * paceOf(nominees.length) + 3) * 1000;
+
 /** Plusieurs gagnants en cas d'égalité, aucun sans vote. */
 export function winnersOf(category: Category, tally: Tally = {}) {
   const max = Math.max(0, ...category.nominees.map((n) => tally[n.id] ?? 0));

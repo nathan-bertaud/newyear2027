@@ -16,6 +16,8 @@ export type Honours = {
 
 export type PublicState = {
   step: number;
+  /** Temps passé dans l'étape à l'envoi, en ms : évite de comparer les horloges. */
+  elapsed: number;
   /** Résultat déjà annoncé : revenir en arrière ne rouvre pas le vote. */
   closed: boolean;
   players: Player[];

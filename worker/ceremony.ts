@@ -29,6 +29,8 @@ export class Ceremony extends DurableObject<Env> {
       );
       CREATE TABLE IF NOT EXISTS progress (id INTEGER PRIMARY KEY CHECK (id = 1), step INTEGER NOT NULL);
       INSERT OR IGNORE INTO progress VALUES (1, 0);
+      CREATE TABLE IF NOT EXISTS step_clock (id INTEGER PRIMARY KEY CHECK (id = 1), at INTEGER NOT NULL);
+      INSERT OR IGNORE INTO step_clock VALUES (1, 0);
       CREATE TABLE IF NOT EXISTS revealed (category_id TEXT PRIMARY KEY);
       CREATE TABLE IF NOT EXISTS stats (
         token TEXT PRIMARY KEY, changes INTEGER NOT NULL DEFAULT 0,
@@ -209,6 +211,7 @@ export class Ceremony extends DurableObject<Env> {
 
   private setStep(step: number) {
     this.sql.exec("UPDATE progress SET step = ?", step);
+    this.sql.exec("UPDATE step_clock SET at = ?", Date.now());
     this.markRevealed(step);
   }
 
@@ -245,7 +248,8 @@ export class Ceremony extends DurableObject<Env> {
       );
     }
     const honours = scene.kind === "honours" ? this.honours(results) : undefined;
-    return { step, closed: this.isRevealed(categoryId), players, results, honours };
+    const elapsed = Date.now() - this.sql.exec<{ at: number }>("SELECT at FROM step_clock").one().at;
+    return { step, elapsed, closed: this.isRevealed(categoryId), players, results, honours };
   }
 
   /** Envoie son propre bulletin à un joueur, sur tous ses onglets. */

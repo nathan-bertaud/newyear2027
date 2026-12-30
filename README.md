@@ -34,6 +34,7 @@ Depuis GitHub (Workers Builds) : chaque push sur `main` redéploie le site, avec
 
 - Flèche droite, espace ou télécommande : étape suivante. Flèche gauche : retour.
 - Le son (musique, tambour, fanfare, applaudissements) démarre après un premier clic ou une première touche sur `/ecran`. « Couper le son » est dans la régie.
+- Le vote s'ouvre sur les téléphones une fois tous les nominés présentés.
 - Une fois un résultat annoncé, revenir en arrière ne rouvre pas le vote de cette catégorie.
 - Compte à rebours de minuit sur l'accueil, le palmarès et les mentions, à l'heure du PC. Pour le répéter : `/ecran?minuit=20` (minuit dans 20 secondes), puis revenir à `/ecran`.
 - Dix secondes après un résultat, une minute de discours en musique, puis l'orchestre couvre la voix. Passer à la suite le coupe.

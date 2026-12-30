@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { EVENT, type Category } from "@/data/ceremony";
 import { JOKES, pick } from "@/data/jokes";
 import { NAME_MAX, type ErrorCode } from "@/lib/protocol";
-import { sceneAt, winnersOf, type Tally } from "@/lib/steps";
+import { presentationOf, sceneAt, winnersOf, type Tally } from "@/lib/steps";
 import { useCeremony } from "@/lib/useCeremony";
 import { useDelayed } from "@/lib/useDelayed";
 import { Awards } from "./Awards";
@@ -39,7 +39,7 @@ function getToken() {
 }
 
 export function Ballot() {
-  const { state, you, error, connected, send, clearError } = useCeremony(() => {
+  const { state, stepStartedAt, you, error, connected, send, clearError } = useCeremony(() => {
     const name = localStorage.getItem(NAME_KEY);
     return name ? { type: "join", token: getToken(), name } : null;
   });
@@ -122,6 +122,8 @@ export function Ballot() {
         <VoteForm
           key={scene.category.id}
           category={scene.category}
+          index={scene.index}
+          opensAt={stepStartedAt + presentationOf(scene.category)}
           chosen={you.votes[scene.category.id]}
           closed={state.closed}
           disabled={!connected || state.closed}
@@ -169,8 +171,10 @@ export function Ballot() {
   );
 }
 
-function VoteForm({ category, chosen, closed, disabled, onRun, onVote }: {
+function VoteForm({ category, index, opensAt, chosen, closed, disabled, onRun, onVote }: {
   category: Category;
+  index: number;
+  opensAt: number;
   chosen?: string;
   closed: boolean;
   disabled: boolean;
@@ -179,6 +183,18 @@ function VoteForm({ category, chosen, closed, disabled, onRun, onVote }: {
 }) {
   // Le jeu vit dans le bulletin : il disparaît avec lui dès que les votes sont clos.
   const [playing, setPlaying] = useState(false);
+  // Le vote s'ouvre quand le grand écran a présenté le dernier nominé.
+  const presented = useDelayed(Math.max(0, useState(() => opensAt - Date.now())[0]));
+  if (!presented && !closed) {
+    return (
+      <section className="phone-message">
+        <Statuette />
+        <h1>{category.title}</h1>
+        <p>Les nominés arrivent sur le grand écran.</p>
+        <p className="aside">{pick(JOKES.nominees, index)}</p>
+      </section>
+    );
+  }
   return (
     <section className="ballot">
       <h1>{category.title}</h1>
