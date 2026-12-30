@@ -135,7 +135,7 @@ export function BigScreen() {
       <div className="spot" aria-hidden />
       <div className="stage" key={step}>
         {scene.kind === "lobby" && <Lobby players={state.players} />}
-        {scene.kind === "vote" && <Voting category={scene.category} index={scene.index} players={state.players} closed={state.closed} />}
+        {scene.kind === "vote" && <Voting category={scene.category} players={state.players} closed={state.closed} />}
         {scene.kind === "envelope" && (
           <section className="envelope-scene">
             <h1>{scene.category.title}</h1>
@@ -280,7 +280,7 @@ function Lobby({ players }: { players: Player[] }) {
   );
 }
 
-function Voting({ category, index, players, closed }: { category: Category; index: number; players: Player[]; closed: boolean }) {
+function Voting({ category, players, closed }: { category: Category; players: Player[]; closed: boolean }) {
   const voted = players.filter((p) => p.voted).length;
   // Un absent qui n'a pas voté ne bloque pas le compteur.
   const present = players.filter((p) => p.voted || p.online);
@@ -294,7 +294,6 @@ function Voting({ category, index, players, closed }: { category: Category; inde
   return (
     <section className="voting">
       <div className="programme">
-        <p className="counter">Catégorie {index + 1} sur {CATEGORIES.length}</p>
         <h1>{category.title}</h1>
         <p className="question">{category.question}</p>
         <div className="turnout">

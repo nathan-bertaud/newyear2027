@@ -227,7 +227,7 @@ button:disabled { cursor: default; opacity: .45; }
 
 .voting { display: grid; grid-template-columns: 30fr 62fr; align-items: center; gap: calc(var(--u) * 4); }
 .programme { display: flex; flex-direction: column; align-self: stretch; padding: calc(var(--u) * 2) 0; }
-.programme h1 { margin-top: .15em; font-size: calc(var(--u) * 4.7); }
+.programme h1 { font-size: calc(var(--u) * 4.7); }
 .question { margin-top: 1em; font-size: 1.2em; text-wrap: pretty; }
 .turnout { display: flex; align-items: center; gap: 1.1em; margin-top: auto; padding: calc(var(--u) * 1); }
 .turnout .qr { flex: none; width: calc(var(--u) * 8.5); }
