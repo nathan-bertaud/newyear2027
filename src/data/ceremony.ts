@@ -98,8 +98,8 @@ export const CATEGORIES: Category[] = [
     statuette: "radin",
     question: "Qui a « oublié sa carte » au moment de payer ?",
     nominees: [
-      { id: "florian", name: "Florian", reason: "Dans « Ca fera 10 balle la vérine de gravlax »" },
-      { id: "romain", name: "Romain", reason: "Dans « Comptez moi pas dans le logement, je dors chez Joséphine »" },
+      { id: "florian", name: "Florian", reason: "Dans « Ça fera 10 balles la verrine de gravlax »" },
+      { id: "romain", name: "Romain", reason: "Dans « Comptez-moi pas dans le logement, je dors chez Joséphine »" },
       { id: "hugo", name: "Hugo", reason: "Dans « J'ai tout claqué dans la voiture rouge »" },
       { id: "mario", name: "Mario", reason: "Dans « C'est pour la planète que je fais ça ! »" },
     ],
@@ -110,10 +110,10 @@ export const CATEGORIES: Category[] = [
     statuette: "beauf",
     question: "Qui mérite sa merguez d'or, claquettes aux pieds ?",
     nominees: [
-      { id: "nathan", name: "Nathan", reason: "Dans « Elle est belle ma femme »" },
-      { id: "augustin", name: "Augustin", reason: "Dans « On fait une table d'ensillage ? »" },
-      { id: "nathan", name: "Nathan", reason: "Dans « Salut les fiiiiillles »" },
-      { id: "augustin", name: "Augustin", reason: "Vraiment, vous voulez que j'en rajoute ?" },
+      { id: "nathan-femme", name: "Nathan", reason: "Dans « Elle est belle ma femme »" },
+      { id: "augustin-ensilage", name: "Augustin", reason: "Dans « On fait une table d'ensilage ? »" },
+      { id: "nathan-filles", name: "Nathan", reason: "Dans « Salut les fiiiiillles »" },
+      { id: "augustin-encore", name: "Augustin", reason: "Vraiment, vous voulez que j'en rajoute ?" },
     ],
   },
   {
