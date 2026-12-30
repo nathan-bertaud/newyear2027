@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { JOKES } from "@/data/jokes";
-import { startSpeechMusic } from "@/lib/music";
+import { prepareSpeechMusic } from "@/lib/speechMusic";
 import { useNow } from "@/lib/useNow";
 
 /** Le temps d'applaudir et de se lever. */
@@ -16,22 +16,27 @@ export function SpeechTimer() {
   const elapsed = Math.floor((now - start) / 1000) - STARTS_AFTER;
   const started = now > 0 && elapsed >= 0;
   const over = elapsed >= SPEECH;
-  const music = useRef<ReturnType<typeof startSpeechMusic> | null>(null);
+  const music = useRef<ReturnType<typeof prepareSpeechMusic> | null>(null);
+  const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!started) return;
-    const playing = startSpeechMusic();
-    music.current = playing;
-    return () => playing.stop();
+    const prepared = prepareSpeechMusic(box.current!);
+    music.current = prepared;
+    return () => prepared.stop();
+  }, []);
+  useEffect(() => {
+    if (started) music.current?.play();
   }, [started]);
   useEffect(() => {
     if (over) music.current?.swell();
   }, [over]);
 
-  if (!started) return null;
   return (
-    <p className="chip" role="timer" data-over={over}>
+    <>
+    <div ref={box} className="theme" data-live="false" />
+    {started && <p className="chip" role="timer" data-over={over}>
       {over ? JOKES.speechOver : <>Discours <strong>0:{String(SPEECH - elapsed).padStart(2, "0")}</strong></>}
-    </p>
+    </p>}
+    </>
   );
 }
