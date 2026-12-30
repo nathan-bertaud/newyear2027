@@ -286,6 +286,10 @@ function Voting({ category, index, players, closed }: { category: Category; inde
   const present = players.filter((p) => p.voted || p.online);
   const missing = present.filter((p) => !p.voted);
   const lastOnes = !closed && voted > 0 && missing.length > 0 && missing.length <= 2;
+  // À beaucoup, seulement les prénoms attendus : le bloc ne doit pas déborder.
+  const crowded = present.length > 8;
+  const listed = crowded ? missing.slice(0, 5) : present;
+  const hidden = crowded ? missing.length - listed.length : 0;
   const count = category.nominees.length;
   return (
     <section className="voting">
@@ -305,7 +309,8 @@ function Voting({ category, index, players, closed }: { category: Category; inde
               {closed ? "Votes clos" : present.length > 0 && voted === present.length ? "Tout le monde a voté" : `${voted} sur ${present.length} ont voté`}
             </p>
             <ul className="guests" aria-label="Votants">
-              {present.map((p) => <li key={p.name} data-dim={!p.voted}>{p.name}</li>)}
+              {listed.map((p) => <li key={p.name} data-dim={!p.voted}>{p.name}</li>)}
+              {hidden > 0 && <li data-dim>+ {hidden}</li>}
             </ul>
             </>)}
           </div>

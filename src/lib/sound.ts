@@ -7,6 +7,7 @@ const VOLUME = 0.7;
 let ctx: AudioContext | undefined;
 let master: GainNode;
 let noise: AudioBuffer;
+let roll: AudioBuffer | undefined;
 let muted = false;
 
 /** À appeler sur un geste : les navigateurs bloquent le son avant. */
@@ -21,6 +22,12 @@ export function unlockSound() {
     const data = noise.getChannelData(0);
     for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
     startMusic(ctx, master);
+    const ac = ctx;
+    void fetch("/musique/tambour.mp3")
+      .then((response) => response.arrayBuffer())
+      .then((data) => ac.decodeAudioData(data))
+      .then((buffer) => (roll = buffer))
+      .catch(() => {});
   }
   if (ctx.state !== "running") void ctx.resume();
 }
@@ -100,16 +107,22 @@ function brass(ac: AudioContext, out: AudioNode, at: number, length: number, fre
   }
 }
 
-/** Roulement de tambour qui enfle pendant `ms`. */
-export const drumroll = (ms: number) =>
-  play((ac, out, at) => {
-    const length = ms / 1000;
-    for (let t = 0; t < length - 0.05; t += 0.043 + Math.random() * 0.008) {
-      const swell = 0.08 + 0.5 * (t / length) ** 2;
-      hiss(ac, out, at + t, 0.09, swell, "bandpass", 1500 + Math.random() * 500);
-    }
-    for (let t = 0; t < length - 0.1; t += 0.6) boom(ac, out, at + t, 0.25 + 0.4 * (t / length));
+/** Roulement de tambour : son coup final tombe `ms` après le départ, sur l'éclair. */
+export function drumroll(ms: number) {
+  const startedAt = Date.now();
+  const stop = play((ac, out, at) => {
+    if (!roll) return;
+    const source = ac.createBufferSource();
+    source.buffer = roll;
+    source.connect(out);
+    out.gain.value = 1.4;
+    source.start(at);
   });
+  // Arrivé au bout, on laisse résonner le coup final.
+  return () => {
+    if (Date.now() - startedAt < ms - 100) stop();
+  };
+}
 
 /** Coup de cymbale et cuivres. */
 export const fanfare = () =>

@@ -185,14 +185,14 @@ button:disabled { cursor: default; opacity: .45; }
 .game-message h2 { font-family: var(--display); font-weight: 400; font-size: 2.1rem; line-height: 1.1; }
 .game-cue { color: var(--gold-light); font-weight: 500; }
 
-/* Grand écran : tout suit --u pour remplir la télé sans déborder. */
-.screen { --u: min(1vw, 1.78vh); position: relative; min-height: 100dvh; font-size: calc(var(--u) * 1.55); }
+/* Grand écran : tout suit --u pour remplir la télé sans déborder. --bar est réservé à la régie. */
+.screen { --bar: 54px; --u: min(1vw, calc((100vh - var(--bar)) / 56.2)); position: relative; min-height: 100dvh; font-size: calc(var(--u) * 1.55); }
 .screen .portrait { font-size: calc(var(--u) * 9); }
 .screen-center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; font-size: 1.1rem; }
 .screen-center > :not(.curtain) { position: relative; z-index: 3; }
 .screen-center h1 { font-size: 3.2rem; }
 .screen-center .statuette { height: 42vh; }
-.stage { display: grid; min-height: 100dvh; }
+.stage { display: grid; min-height: calc(100dvh - var(--bar)); }
 .stage > section { position: relative; z-index: 3; min-width: 0; padding: calc(var(--u) * 3.5) calc(var(--u) * 5); }
 .stage > .voting, .stage > .reveal, .stage > .end { z-index: 1; padding-inline: max(8vw, calc(var(--u) * 7)); }
 .counter { color: var(--gold-light); font-size: 1.15em; }
@@ -219,7 +219,9 @@ button:disabled { cursor: default; opacity: .45; }
 
 .guests { display: flex; flex-wrap: wrap; gap: .1em 1em; margin-top: .3em; font-family: var(--display); font-size: 1.5em; line-height: 1.25; }
 .lobby-guests:has(li:nth-child(11)) .guests { font-family: inherit; font-size: 1em; }
-.lobby-guests:has(li:nth-child(16)) .quips { display: none; }
+.lobby-guests:has(li:nth-child(11)) .quips { display: none; }
+.lobby-guests .guests { max-height: 8.75em; overflow: hidden; }
+.lobby-guests:has(li:nth-child(19)) .guests { max-height: 11.25em; font-size: .75em; }
 .guests li { color: var(--gold-light); transition: color .8s, opacity .8s; }
 .guests [data-dim="true"] { color: var(--ivory); opacity: .5; }
 
@@ -231,7 +233,7 @@ button:disabled { cursor: default; opacity: .45; }
 .turnout .qr { flex: none; width: calc(var(--u) * 8.5); }
 .turnout .qr figcaption { display: none; }
 .vote-count { text-wrap: balance; font-size: 1.15em; font-weight: 500; }
-.turnout .guests { font-family: inherit; font-size: 1.05em; }
+.turnout .guests { max-height: 6.25em; overflow: hidden; font-family: inherit; font-size: .9em; }
 .nominees { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: calc(var(--u) * 2.2) calc(var(--u) * 1.6); }
 .nominees li { display: flex; flex-direction: column; padding: calc(var(--u) * .9) calc(var(--u) * .9) calc(var(--u) * 1.6); text-align: center; }
 /* Un nominé à la fois : la carte, le portrait qui se dévoile, un reflet, le nom, puis la raison. */
@@ -299,7 +301,7 @@ button:disabled { cursor: default; opacity: .45; }
 .midnight .rays { z-index: 0; }
 
 .last-ones { font-size: 1.1em; }
-.last-ones strong { display: block; font-family: var(--display); font-weight: 400; font-size: 2.1em; line-height: 1.1; color: var(--gold-light); overflow-wrap: anywhere; animation: pulse 1.6s ease-in-out infinite alternate; }
+.last-ones strong { display: block; font-family: var(--display); font-weight: 400; font-size: 1.6em; line-height: 1.1; color: var(--gold-light); overflow-wrap: anywhere; animation: pulse 1.6s ease-in-out infinite alternate; }
 
 /* Mentions spéciales */
 .honours { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 1.6em 3em; }
@@ -320,7 +322,7 @@ button:disabled { cursor: default; opacity: .45; }
 .phone .podium li { width: 6em; }
 
 /* Applaudissements */
-.applause { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.applause { position: fixed; inset: 0 0 var(--bar); z-index: 0; overflow: hidden; pointer-events: none; }
 .applause span { position: absolute; bottom: -12vh; display: grid; justify-items: center; font-size: calc(var(--u) * 3.6); line-height: 1.1; animation: float-up 3.2s ease-out both; }
 .applause small { font-size: calc(var(--u) * 1.2); color: var(--gold-light); text-shadow: 0 1px 6px #000; }
 .clap { min-width: 13rem; font-size: 1.2rem; }
@@ -337,12 +339,13 @@ button:disabled { cursor: default; opacity: .45; }
 .awards span, .awards strong { display: block; }
 .awards strong { font-family: var(--display); font-weight: 400; font-size: 1.8em; line-height: 1.12; color: var(--gold-light); }
 
-.controls { --round: 40px; position: fixed; bottom: 1.1rem; left: 50%; translate: -50% 0; z-index: 8; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem; width: max-content; max-width: calc(100vw - 2rem); padding: .55rem; font-size: 1rem; transition: opacity .6s, translate .6s var(--settle); }
+.controls { --round: 40px; position: fixed; bottom: 5px; left: 50%; translate: -50% 0; z-index: 8; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .2rem; width: max-content; max-width: calc(100vw - 1rem); padding: 3px; font-size: .85rem; white-space: nowrap; transition: opacity .6s, translate .6s var(--settle); }
 .controls[data-idle="true"]:not(:focus-within) { opacity: 0; translate: -50% 1.5rem; }
 .controls > span { padding: 0 .8rem; }
-.controls button:not(.btn) { min-height: 48px; padding: 0 1.1rem; border: 0; border-radius: 99px; background: none; transition: background .3s; }
+.controls .btn { min-height: 36px; padding: 0 1.1rem; }
+.controls button:not(.btn) { min-height: 36px; padding: 0 .8rem; border: 0; border-radius: 99px; background: none; transition: background .3s; }
 .controls button:not(.btn):hover:not(:disabled) { background: rgb(255 240 216 / .16); }
-.controls > .controls-gap { width: 1px; height: 26px; padding: 0; background: rgb(255 236 204 / .28); }
+.controls > .controls-gap { width: 1px; height: 20px; padding: 0; background: rgb(255 236 204 / .28); }
 .idle, .idle * { cursor: none; }
 
 .gold-leaf { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; perspective: 700px; }
@@ -383,7 +386,10 @@ button:disabled { cursor: default; opacity: .45; }
 @media (max-width: 760px) {
   .screen .honours { flex-direction: column; }
   .screen { --u: 1.9vw; font-size: 1rem; }
-  .stage > section { padding-bottom: 7rem; }
+  .stage > section { padding-bottom: 2rem; }
+  .stage { min-height: 0; }
+  .controls { position: relative; left: auto; bottom: auto; translate: none; margin: 0 auto 1rem; }
+  .controls[data-idle="true"]:not(:focus-within) { translate: none; }
   .lobby { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; }
   .lobby h1 { position: static; }
   .lobby h1 > .statuette { height: 60vw; }
