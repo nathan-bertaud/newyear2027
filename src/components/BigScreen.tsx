@@ -311,7 +311,7 @@ function Voting({ category, index, players, closed }: { category: Category; inde
           </div>
         </div>
       </div>
-      <ul className="nominees" style={{ "--cols": count > 5 ? Math.ceil(count / 2) : count, "--pace": count > 5 ? "1.8s" : "2.6s" } as CSSProperties}>
+      <ul className="nominees" style={{ "--cols": count > 5 ? Math.ceil(count / 2) : count, "--pace": count > 5 ? "2.2s" : "3.3s" } as CSSProperties}>
         {category.nominees.map((n, i) => (
           <li key={n.id} style={{ "--i": i } as CSSProperties}>
             <Portrait nominee={n} />
