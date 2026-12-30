@@ -1,4 +1,4 @@
-# Les Oscars du Réveillon
+# Les LPB Awards
 
 Les invités votent sur leur téléphone (`/`), le PC affiche la cérémonie et la pilote (`/ecran`).
 
