@@ -20,7 +20,7 @@ export const JOKES = {
   ],
 
   /** Par catégorie, sur le téléphone. */
-  gameButton: "Mini jeu d'attente",
+  gameButton: "Mini-jeu d'attente",
   gameIntro: "Traversez le tapis rouge sans renverser le champagne.",
   /** Un nom par acte du jeu, cinq en tout. */
   gameActs: ["Le tapis rouge", "Les photographes", "Les coulisses", "L'after", "Panne de courant"],

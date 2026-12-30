@@ -304,6 +304,8 @@ button:disabled { cursor: default; opacity: .45; }
 .typed { font-style: normal; animation: typed .22s var(--at) ease-out both; }
 .ranking { display: grid; gap: .45em; min-width: min(100%, calc(var(--u) * 42)); margin-top: 1.9em; padding: 1.1em 1.4em; animation: rise 1.4s var(--votes-at) var(--settle) both; }
 .ranking li { display: grid; grid-template-columns: 1.1fr 1fr 4.2em; align-items: center; gap: 1.2em; }
+.ranking:has(li:nth-child(5)) { gap: .3em; margin-top: 1.1em; padding-block: .8em; }
+.ranking:has(li:nth-child(5)) + .speech { margin-top: 1em; }
 .bar { height: 1px; background: rgb(217 186 127 / .35); }
 .bar i { display: block; height: 5px; margin-top: -2px; background: var(--foil); transform-origin: 0; animation: grow 1.6s calc(var(--votes-at) + .6s) var(--glide) both; }
 
@@ -409,10 +411,19 @@ button:disabled { cursor: default; opacity: .45; }
 @keyframes grow { from { transform: scaleX(0); } }
 
 /* Téléphone couché */
+/* Cinq nominés avec leur phrase sur un petit téléphone. */
+@media (max-height: 700px) {
+  .ballot:has(.choice:nth-child(5) small) .ballot-status { display: none; }
+  .choices:has(.choice:nth-child(5) small) { gap: .25rem; }
+  .choice:has(small) { padding-block: .2rem; }
+  .choices:has(.choice:nth-child(5) small) .choice { min-height: auto; }
+  .choices:has(.choice:nth-child(5) small) strong { font-size: 1.05rem; line-height: 1; }
+}
 @media (max-height: 480px) {
   .phone { max-width: 46rem; }
   .phone .statuette, .ballot-status { display: none; }
   .choices { grid-template-columns: 1fr 1fr; }
+  .choices:has(.choice:nth-child(5)) { grid-template-columns: repeat(3, 1fr); }
   .phone .honours { flex-direction: row; }
 }
 @media (max-width: 760px) {

@@ -38,11 +38,11 @@ export const CATEGORIES: Category[] = [
     statuette: "boulet",
     question: "Le suspense est insoutenable : qui va l'emporter ?",
     nominees: [
-      { id: "bracelet", name: "Valentin", reason: "Dans « Le bracelet de l'aquamoundo tient pas »" },
+      { id: "bracelet", name: "Valentin", reason: "Dans « Le bracelet de l'Aqua Mundo tient pas »" },
       { id: "portefeuille", name: "Valentin", reason: "Dans « Le portefeuille a pris son envol » (dans son camion ouvert, aux cuicuites)" },
       { id: "cookeo", name: "Valentin", reason: "Dans « Pas de bol pour ce Cookeo »" },
       { id: "encore", name: "Valentin", reason: "Dans « Encore un portefeuille envolé » (à Center Parcs, cette fois)" },
-      { id: "table", name: "Valentin", reason: "Dans « Oh non, la table du airbnb n'aime pas les poscas »" },
+      { id: "table", name: "Valentin", reason: "Dans « Oh non, la table du Airbnb n'aime pas les Poscas »" },
     ],
   },
   {
@@ -51,7 +51,7 @@ export const CATEGORIES: Category[] = [
     statuette: "fantome",
     question: "Qui a encore brillé par son absence ?",
     nominees: [
-      { id: "noemie", name: "Noémie", reason: "Dans « Gnegne je fais un tour du monde »" },
+      { id: "noemie", name: "Noémie", reason: "Dans « Gnegne, je fais un tour du monde »" },
       { id: "camille", name: "Camille", reason: "Dans « Je peux pas, j'ai Paname »" },
       { id: "ambre", name: "Ambre", reason: "Dans « Pas besoin du permis en vrai »" },
       { id: "simon", name: "Simon", reason: "Il n'est même pas là, d'ailleurs" },
@@ -73,7 +73,7 @@ export const CATEGORIES: Category[] = [
     id: "trainard",
     title: "Dur à cuite",
     statuette: "trainard",
-    question: "Qui est un imbaisable en toute situation ?",
+    question: "Qui est imbaisable en toute situation ?",
     nominees: [
       { id: "romain", name: "Romain", reason: "Dans « Le renaaaaard »" },
       { id: "lucien", name: "Lucien", reason: "Dans « Du Smecta dans le Ricard »" },
@@ -89,7 +89,7 @@ export const CATEGORIES: Category[] = [
     nominees: [
       { id: "valentin", name: "Valentin", reason: "Dans « Le drone qui fait fuuuuu »" },
       { id: "romain", name: "Romain", reason: "Dans « Le surf 1 fois l'année »" },
-      { id: "alicia", name: "Alicia", reason: "Dans « Les coloriages » (bouuu le bébé)" },
+      { id: "alicia", name: "Alicia", reason: "Dans « Les coloriages » (bouuu, le bébé)" },
       { id: "mario", name: "Mario", reason: "Dans « Le couteau le moins aiguisé du tiroir »" },
     ],
   },
@@ -99,7 +99,7 @@ export const CATEGORIES: Category[] = [
     statuette: "radin",
     question: "Qui a « oublié sa carte » au moment de payer ?",
     nominees: [
-      { id: "florian", name: "Florian", reason: "Dans « Ça fera 10 balles la verrine de gravlax »" },
+      { id: "florian", name: "Florian", reason: "Dans « Ça fera 10 balles, la verrine de gravlax »" },
       { id: "romain", name: "Romain", reason: "Dans « Comptez-moi pas dans le logement, je dors chez Joséphine »" },
       { id: "hugo", name: "Hugo", reason: "Dans « J'ai tout claqué dans la voiture rouge »" },
       { id: "mario", name: "Mario", reason: "Dans « C'est pour la planète que je fais ça ! »" },
@@ -111,7 +111,7 @@ export const CATEGORIES: Category[] = [
     statuette: "beauf",
     question: "Qui mérite sa merguez d'or, claquettes aux pieds ?",
     nominees: [
-      { id: "nathan-femme", name: "Nathan", reason: "Dans « Elle est belle ma femme »" },
+      { id: "nathan-femme", name: "Nathan", reason: "Dans « Elle est belle, ma femme »" },
       { id: "augustin-ensilage", name: "Augustin", reason: "Dans « On fait une table d'ensilage ? »" },
       { id: "nathan-filles", name: "Nathan", reason: "Dans « Salut les fiiiiillles »" },
       { id: "augustin-encore", name: "Augustin", reason: "Vraiment, vous voulez que j'en rajoute ?" },
@@ -126,7 +126,7 @@ export const CATEGORIES: Category[] = [
       { id: "albane", name: "Albane", reason: "Elle supporte les blagues de son mec" },
       { id: "margot", name: "Margot", reason: "Merci d'aider les petits Africains" },
       { id: "noemie", name: "Noémie", reason: "Elle se marie en 2028" },
-      { id: "lucien", name: "Lucien", reason: "Superbe idée ce petit Center Parcs" },
+      { id: "lucien", name: "Lucien", reason: "Superbe idée, ce petit Center Parcs" },
     ],
   },
 ];
