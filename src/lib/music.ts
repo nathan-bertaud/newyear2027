@@ -2,8 +2,8 @@
 
 const PLAYLIST = ["/musique/soiree-1.mp3", "/musique/soiree-2.mp3"];
 const SPEECH = "/musique/discours.mp3";
-const SPEECH_UNDER = 0.3;
-const SPEECH_OVER = 1.1;
+const SPEECH_UNDER = 0.75;
+const SPEECH_OVER = 1.7;
 
 type Track = { element: HTMLAudioElement; gain: GainNode };
 

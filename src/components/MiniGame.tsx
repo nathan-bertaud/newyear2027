@@ -94,7 +94,7 @@ export function MiniGame({ onClose, onRun }: { onClose: () => void; onRun: (mete
             <h2>{phase === "ready" ? "La course au buffet" : `${score} mètres`}</h2>
             {phase === "over" && <p className="game-cue">{record ? "Nouveau record" : JOKES.gameActs[actAt(score)]}</p>}
             <p>{phase === "ready" ? JOKES.gameIntro : pick(JOKES.gameOver, falls - 1)}</p>
-            <p className="game-cue">{phase === "ready" ? "Touchez pour sauter, encore une fois en l'air pour rebondir. Vingt coupes ramassées pardonnent une chute." : "Touchez pour repartir"}</p>
+            <p className="game-cue">{phase === "ready" ? "Touchez pour sauter, deux fois pour rebondir." : "Touchez pour repartir"}</p>
           </div>
         )}
       </div>
