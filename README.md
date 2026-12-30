@@ -36,7 +36,7 @@ Depuis GitHub (Workers Builds) : chaque push sur `main` redéploie le site, avec
 - Le son (musique, tambour, fanfare, applaudissements) démarre après un premier clic ou une première touche sur `/ecran`. « Couper le son » est dans la régie.
 - Une fois un résultat annoncé, revenir en arrière ne rouvre pas le vote de cette catégorie.
 - Compte à rebours de minuit sur l'accueil, le palmarès et les mentions, à l'heure du PC. Pour le répéter : `/ecran?minuit=20` (minuit dans 20 secondes), puis revenir à `/ecran`.
-- Dix secondes après un résultat, trente secondes de discours en musique, puis l'orchestre couvre la voix. Passer à la suite le coupe.
+- Dix secondes après un résultat, une minute de discours en musique, puis l'orchestre couvre la voix. Passer à la suite le coupe.
 - Dernière étape : mentions spéciales, calculées à partir des votes, des applaudissements et du mini-jeu.
 - « Remettre à zéro » efface votes et inscrits. À faire après la répétition.
 

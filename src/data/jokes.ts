@@ -70,7 +70,7 @@ export const JOKES = {
     "Un silence, s'il vous plaît. Même vous, au fond.",
   ],
   speech: [
-    "Discours limité à trente secondes. L'orchestre est susceptible.",
+    "Discours limité à une minute. L'orchestre est susceptible.",
     "Merci de ne pas embrasser la statuette, elle a déjà beaucoup servi.",
     "Les perdants sont priés d'applaudir avec naturel.",
     "Merci de rendre le trophée avant de partir. Oui, vraiment.",
