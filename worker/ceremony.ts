@@ -8,10 +8,14 @@ export interface Env {
   HOST_CODE?: string;
 }
 
+/** Écart minimal entre deux applaudissements d'un même téléphone. */
+const CLAP_EVERY = 120;
+
 type Session = { token?: string; host?: boolean };
 
 export class Ceremony extends DurableObject<Env> {
   private sql: SqlStorage;
+  private lastClap = new Map<string, number>();
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -24,7 +28,9 @@ export class Ceremony extends DurableObject<Env> {
       );
       CREATE TABLE IF NOT EXISTS progress (id INTEGER PRIMARY KEY CHECK (id = 1), step INTEGER NOT NULL);
       INSERT OR IGNORE INTO progress VALUES (1, 0);
+      CREATE TABLE IF NOT EXISTS revealed (category_id TEXT PRIMARY KEY);
     `);
+    this.markRevealed(this.step());
     // Répond aux pings sans réveiller l'objet.
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong"));
   }
@@ -61,6 +67,8 @@ export class Ceremony extends DurableObject<Env> {
         return this.send(ws, { type: "host_ok" });
       case "vote":
         return this.vote(ws, session, msg.categoryId, msg.nomineeId);
+      case "clap":
+        return this.clap(session);
       case "goto":
         // `from` évite de sauter une étape sur un double clic.
         if (!session.host || msg.from !== this.step() || !Number.isInteger(msg.to)) return;
@@ -70,6 +78,7 @@ export class Ceremony extends DurableObject<Env> {
         if (!session.host) return;
         this.sql.exec("DELETE FROM votes");
         this.sql.exec("DELETE FROM players");
+        this.sql.exec("DELETE FROM revealed");
         this.setStep(0);
         this.broadcast({ type: "reset" });
         return this.broadcastState();
@@ -108,7 +117,7 @@ export class Ceremony extends DurableObject<Env> {
     if (!token || !this.sql.exec("SELECT 1 FROM players WHERE token = ?", token).toArray().length) return;
 
     const scene = sceneAt(this.step());
-    if (scene.kind !== "vote" || scene.category.id !== categoryId) {
+    if (scene.kind !== "vote" || scene.category.id !== categoryId || this.isRevealed(categoryId)) {
       return this.send(ws, { type: "error", code: "vote_closed" });
     }
     if (!scene.category.nominees.some((n) => n.id === nomineeId)) return;
@@ -118,12 +127,34 @@ export class Ceremony extends DurableObject<Env> {
     this.broadcastState();
   }
 
+  /** Transmis aux seuls grands écrans. */
+  private clap({ token }: Session) {
+    if (!token || sceneAt(this.step()).kind !== "reveal") return;
+    const now = Date.now();
+    if (now - (this.lastClap.get(token) ?? 0) < CLAP_EVERY) return;
+    const [player] = this.sql.exec<{ name: string }>("SELECT name FROM players WHERE token = ?", token).toArray();
+    if (!player) return;
+    this.lastClap.set(token, now);
+    for (const ws of this.ctx.getWebSockets()) {
+      if ((ws.deserializeAttachment() as Session | null)?.host) this.send(ws, { type: "clap", name: player.name });
+    }
+  }
+
+  private markRevealed(step: number) {
+    for (const { id } of revealedCategories(step)) this.sql.exec("INSERT OR IGNORE INTO revealed VALUES (?)", id);
+  }
+
+  private isRevealed(categoryId: string) {
+    return this.sql.exec("SELECT 1 FROM revealed WHERE category_id = ?", categoryId).toArray().length > 0;
+  }
+
   private step() {
     return Math.min(LAST_STEP, this.sql.exec<{ step: number }>("SELECT step FROM progress").one().step);
   }
 
   private setStep(step: number) {
     this.sql.exec("UPDATE progress SET step = ?", step);
+    this.markRevealed(step);
   }
 
   private state(leaving?: WebSocket): PublicState {
@@ -158,7 +189,7 @@ export class Ceremony extends DurableObject<Env> {
           .map((r) => [r.id, r.n]),
       );
     }
-    return { step, players, results };
+    return { step, closed: this.isRevealed(categoryId), players, results };
   }
 
   /** Envoie son propre bulletin à un joueur, sur tous ses onglets. */

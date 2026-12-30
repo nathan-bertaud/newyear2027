@@ -7,18 +7,23 @@ import { JOKES, pick } from "@/data/jokes";
 import type { Player } from "@/lib/protocol";
 import { LAST_STEP, sceneAt, winnersOf, type Scene, type Tally } from "@/lib/steps";
 import { useCeremony } from "@/lib/useCeremony";
+import { drumroll, fanfare, readMuted, sadTrombone, setMuted, unlockSound } from "@/lib/sound";
 import { useDelayed } from "@/lib/useDelayed";
 import { useWakeLock } from "@/lib/useWakeLock";
+import { Applause } from "./Applause";
 import { Awards } from "./Awards";
 import { Curtain } from "./Curtain";
 import { Envelope } from "./Envelope";
+import { GoldBurst } from "./GoldBurst";
 import { GoldLeaf } from "./GoldLeaf";
+import { GoldName } from "./GoldName";
 import { Portrait } from "./Portrait";
 import { Quips } from "./Quips";
 import { Statuette } from "./Statuette";
 
 const CODE_KEY = "oscars.host";
-const DRUMROLL = 3000;
+// À garder en phase avec les animations de .opening et du rideau dans globals.css.
+const DRUMROLL = 3600;
 // Absorbe les doubles appuis de la télécommande.
 const STEP_COOLDOWN = 700;
 
@@ -35,15 +40,26 @@ function nextLabel(scene: Scene) {
 export function BigScreen() {
   useWakeLock();
   const codeRef = useRef("");
+  const onClap = useRef<((name: string) => void) | null>(null);
   const [code, setCode] = useState("");
   const { state, isHost, error, connected, send, clearError } = useCeremony(() => {
     codeRef.current ||= localStorage.getItem(CODE_KEY) ?? "";
     return codeRef.current ? { type: "host", code: codeRef.current } : null;
-  });
+  }, (name) => onClap.current?.(name));
 
   useEffect(() => {
     if (isHost) localStorage.setItem(CODE_KEY, codeRef.current);
   }, [isHost]);
+
+  useEffect(() => {
+    readMuted();
+    window.addEventListener("pointerdown", unlockSound);
+    window.addEventListener("keydown", unlockSound);
+    return () => {
+      window.removeEventListener("pointerdown", unlockSound);
+      window.removeEventListener("keydown", unlockSound);
+    };
+  }, []);
 
   const step = state?.step ?? 0;
   const changedAt = useRef(0);
@@ -106,7 +122,7 @@ export function BigScreen() {
       <div className="spot" aria-hidden />
       <div className="stage" key={step}>
         {scene.kind === "lobby" && <Lobby players={state.players} />}
-        {scene.kind === "vote" && <Voting category={scene.category} index={scene.index} players={state.players} />}
+        {scene.kind === "vote" && <Voting category={scene.category} index={scene.index} players={state.players} closed={state.closed} />}
         {scene.kind === "envelope" && (
           <section className="envelope-scene">
             <h1>{scene.category.title}</h1>
@@ -127,6 +143,7 @@ export function BigScreen() {
           </section>
         )}
       </div>
+      {scene.kind === "reveal" && <Applause key={`claps-${step}`} onClap={onClap} />}
       <Controls
         scene={scene}
         step={step}
@@ -146,6 +163,8 @@ function Controls({ scene, step, connected, move, reset }: {
   reset: () => void;
 }) {
   const [confirming, setConfirming] = useState(false);
+  const [silent, setSilent] = useState(false);
+  useEffect(() => setSilent(readMuted()), []);
   const idle = useIdleMouse();
   const fullscreen = () =>
     document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
@@ -170,6 +189,7 @@ function Controls({ scene, step, connected, move, reset }: {
         <>
           <button onClick={() => setConfirming(true)}>Remettre à zéro</button>
           <button onClick={fullscreen}>Plein écran</button>
+          <button onClick={() => { setMuted(!silent); setSilent(!silent); }}>{silent ? "Remettre le son" : "Couper le son"}</button>
         </>
       )}
       <span className="controls-gap" />
@@ -239,7 +259,7 @@ function Lobby({ players }: { players: Player[] }) {
   );
 }
 
-function Voting({ category, index, players }: { category: Category; index: number; players: Player[] }) {
+function Voting({ category, index, players, closed }: { category: Category; index: number; players: Player[]; closed: boolean }) {
   const voted = players.filter((p) => p.voted).length;
   // Un absent qui n'a pas voté ne bloque pas le compteur.
   const present = players.filter((p) => p.voted || p.online);
@@ -254,7 +274,7 @@ function Voting({ category, index, players }: { category: Category; index: numbe
           <JoinCode />
           <div>
             <p className="vote-count" role="status">
-              {present.length > 0 && voted === present.length ? "Tout le monde a voté" : `${voted} sur ${present.length} ont voté`}
+              {closed ? "Votes clos" : present.length > 0 && voted === present.length ? "Tout le monde a voté" : `${voted} sur ${present.length} ont voté`}
             </p>
             <ul className="guests" aria-label="Votants">
               {present.map((p) => <li key={p.name} data-dim={!p.voted}>{p.name}</li>)}
@@ -277,28 +297,41 @@ function Voting({ category, index, players }: { category: Category; index: numbe
 
 function Reveal({ category, index, tally = {} }: { category: Category; index: number; tally?: Tally }) {
   const shown = useDelayed(DRUMROLL);
+  const winners = winnersOf(category, tally);
+  const hasWinner = winners.length > 0;
+
+  useEffect(() => {
+    if (!shown) return drumroll(DRUMROLL);
+    return hasWinner ? fanfare() : sadTrombone();
+  }, [shown, hasWinner]);
+
   if (!shown) {
     return (
-      <section className="envelope-scene">
-        <h1>Et l&apos;Oscar est décerné à</h1>
-        <Envelope open />
-      </section>
+      <>
+        <section className="envelope-scene opening">
+          <h1>Et l&apos;Oscar est décerné à</h1>
+          <Envelope open />
+        </section>
+        <div className="flash flash-in" aria-hidden />
+      </>
     );
   }
 
-  const winners = winnersOf(category, tally);
   const total = Object.values(tally).reduce((a, b) => a + b, 0);
   const ranking = [...category.nominees].sort((a, b) => (tally[b.id] ?? 0) - (tally[a.id] ?? 0));
 
   return (
+    <>
+    <div className="flash flash-out" aria-hidden />
+    {hasWinner && <><GoldBurst /><GoldLeaf /></>}
     <section className="reveal">
-      {winners.length > 0 && <GoldLeaf />}
+      {hasWinner && <div className="rays" aria-hidden />}
       <Statuette />
       <div className="verdict">
         <p className="counter">{category.title}{winners.length > 1 && ", ex æquo"}</p>
         {winners.map((w) => (
           <div key={w.id} className="winner">
-            <h1>{w.name}</h1>
+            <GoldName name={w.name} />
             {w.reason && <p>{w.reason}</p>}
           </div>
         ))}
@@ -317,7 +350,7 @@ function Reveal({ category, index, tally = {} }: { category: Category; index: nu
             })}
           </ol>
         )}
-        {winners.length > 0 && <p className="aside speech">{pick(JOKES.speech, index)}</p>}
+        {hasWinner && <p className="aside speech">{pick(JOKES.speech, index)}</p>}
       </div>
       {winners.some((w) => w.image) && (
         <div className="winner-photos">
@@ -325,5 +358,6 @@ function Reveal({ category, index, tally = {} }: { category: Category; index: nu
         </div>
       )}
     </section>
+    </>
   );
 }

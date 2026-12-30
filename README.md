@@ -33,6 +33,8 @@ Depuis GitHub (Workers Builds) : chaque push sur `main` redéploie le site, avec
 ## Le soir même
 
 - Flèche droite, espace ou télécommande : étape suivante. Flèche gauche : retour.
+- Le son (tambour, fanfare, applaudissements) démarre après un premier clic ou une première touche sur `/ecran`. « Couper le son » est dans la régie.
+- Une fois un résultat annoncé, revenir en arrière ne rouvre pas le vote de cette catégorie.
 - « Remettre à zéro » efface votes et inscrits. À faire après la répétition.
 
 ## Fonctionnement

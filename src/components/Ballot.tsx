@@ -19,7 +19,7 @@ const TOKEN_KEY = "oscars.token";
 const NAME_KEY = "oscars.name";
 
 // Laisse le grand écran annoncer le gagnant en premier.
-const SPOILER_DELAY = 6000;
+const SPOILER_DELAY = 6500;
 
 const ERRORS: Partial<Record<ErrorCode, string>> = {
   name_invalid: `Il faut un prénom de 1 à ${NAME_MAX} caractères.`,
@@ -122,7 +122,8 @@ export function Ballot() {
           key={scene.category.id}
           category={scene.category}
           chosen={you.votes[scene.category.id]}
-          disabled={!connected}
+          closed={state.closed}
+          disabled={!connected || state.closed}
           onVote={(nomineeId) => {
             if (send({ type: "vote", categoryId: scene.category.id, nomineeId })) navigator.vibrate?.(18);
           }}
@@ -143,6 +144,10 @@ export function Ballot() {
           index={scene.index}
           tally={state.results[scene.category.id]}
           chosen={you.votes[scene.category.id]}
+          disabled={!connected}
+          onClap={() => {
+            if (send({ type: "clap" })) navigator.vibrate?.(12);
+          }}
         />
       )}
       {scene.kind === "end" && (
@@ -156,9 +161,10 @@ export function Ballot() {
   );
 }
 
-function VoteForm({ category, chosen, disabled, onVote }: {
+function VoteForm({ category, chosen, closed, disabled, onVote }: {
   category: Category;
   chosen?: string;
+  closed: boolean;
   disabled: boolean;
   onVote: (nomineeId: string) => void;
 }) {
@@ -187,7 +193,9 @@ function VoteForm({ category, chosen, disabled, onVote }: {
         ))}
       </div>
       <p className="ballot-status" role="status">
-        {chosen ? "Vote scellé. Vous pouvez encore changer d'avis." : "Touchez un nom pour y poser votre sceau."}
+        {closed
+          ? "Résultat déjà annoncé, les votes sont clos."
+          : chosen ? "Vote scellé. Vous pouvez encore changer d'avis." : "Touchez un nom pour y poser votre sceau."}
       </p>
       {chosen && <button className="play" onClick={() => setPlaying(true)}>{JOKES.gameButton}</button>}
       {chosen && playing && <MiniGame onClose={() => setPlaying(false)} />}
@@ -200,7 +208,15 @@ function YourVote({ category, chosen }: { category: Category; chosen?: string })
   return <p className="your-vote">{nominee ? `Votre vote : ${nominee.name}` : "Vous n'avez pas voté."}</p>;
 }
 
-function PhoneReveal({ category, index, tally, chosen }: { category: Category; index: number; tally?: Tally; chosen?: string }) {
+function PhoneReveal({ category, index, tally, chosen, disabled, onClap }: {
+  category: Category;
+  index: number;
+  tally?: Tally;
+  chosen?: string;
+  disabled: boolean;
+  onClap: () => void;
+}) {
+  const [claps, setClaps] = useState(0);
   const shown = useDelayed(SPOILER_DELAY);
   if (!shown) {
     return (
@@ -220,6 +236,11 @@ function PhoneReveal({ category, index, tally, chosen }: { category: Category; i
       <h1>{winners.map((w) => w.name).join(" et ") || "Personne"}</h1>
       {chosen && <p>{pick(won ? JOKES.goodPick : JOKES.badPick, index)}</p>}
       <YourVote category={category} chosen={chosen} />
+      {winners.length > 0 && (
+        <button className="btn clap" disabled={disabled} onClick={() => { onClap(); setClaps((n) => n + 1); }}>
+          <span key={claps} data-hit={claps > 0} aria-hidden>👏</span> Applaudir
+        </button>
+      )}
     </section>
   );
 }

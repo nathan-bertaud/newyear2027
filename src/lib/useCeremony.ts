@@ -12,7 +12,7 @@ function socketUrl() {
 }
 
 /** `hello` est rejoué à chaque (re)connexion et après une remise à zéro. */
-export function useCeremony(hello: () => ClientMessage | null) {
+export function useCeremony(hello: () => ClientMessage | null, onClap?: (name: string) => void) {
   const [state, setState] = useState<PublicState | null>(null);
   const [you, setYou] = useState<{ name: string; votes: Record<string, string> } | null>(null);
   const [isHost, setIsHost] = useState(false);
@@ -20,8 +20,10 @@ export function useCeremony(hello: () => ClientMessage | null) {
   const [connected, setConnected] = useState(false);
   const socket = useRef<WebSocket | null>(null);
   const helloRef = useRef(hello);
+  const clapRef = useRef(onClap);
   useEffect(() => {
     helloRef.current = hello;
+    clapRef.current = onClap;
   });
 
   useEffect(() => {
@@ -53,6 +55,7 @@ export function useCeremony(hello: () => ClientMessage | null) {
         if (event.data === "pong") return;
         const msg = JSON.parse(event.data) as ServerMessage;
         if (msg.type === "state") setState(msg.state);
+        else if (msg.type === "clap") clapRef.current?.(msg.name);
         else if (msg.type === "you") {
           setYou({ name: msg.name, votes: msg.votes });
           setError(null);
