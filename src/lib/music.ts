@@ -36,6 +36,11 @@ export function startMusic(context: AudioContext, out: AudioNode) {
   speech = load(out, SPEECH);
   speech.element.preload = "auto";
   speech.element.loop = true;
+  // Fichier personnel illisible : retour au morceau d'origine.
+  speech.element.onerror = () => {
+    if (!speech.element.src.endsWith(SPEECH)) speech.element.src = SPEECH;
+  };
+  void savedSpeech().then((file) => file && loadSpeech(file));
   ambience.element.onended = () => {
     ambience.element.src = PLAYLIST[++index % PLAYLIST.length];
     void ambience.element.play().catch(() => {});
@@ -59,6 +64,34 @@ export function duck(level: number) {
     ducks.delete(entry);
     apply();
   };
+}
+
+const loadSpeech = (file: Blob | null) => {
+  if (!ac) return;
+  if (speech.element.src.startsWith("blob:")) URL.revokeObjectURL(speech.element.src);
+  speech.element.src = file ? URL.createObjectURL(file) : SPEECH;
+};
+
+function store<T>(mode: IDBTransactionMode, run: (files: IDBObjectStore) => IDBRequest<T>): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open("oscars", 1);
+    open.onupgradeneeded = () => open.result.createObjectStore("musique");
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const request = run(open.result.transaction("musique", mode).objectStore("musique"));
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    };
+  });
+}
+
+/** Le fichier choisi reste dans ce navigateur : il n'est jamais envoyé. */
+export const savedSpeech = () =>
+  store<File | undefined>("readonly", (files) => files.get("discours")).catch(() => undefined);
+
+export async function chooseSpeech(file: File | null) {
+  loadSpeech(file);
+  await store<unknown>("readwrite", (files) => (file ? files.put(file, "discours") : files.delete("discours")) as IDBRequest<unknown>).catch(() => {});
 }
 
 /** Musique du discours, sous la voix. */

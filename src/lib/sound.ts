@@ -139,8 +139,13 @@ export const sadTrombone = () =>
     brass(ac, out, at + 1.26, 1.3, 196, 0.2, 0.9);
   });
 
+/** Une salve d'environ 1,5 s qui s'éteint : plusieurs téléphones forment une vraie salle. */
 export const clapSound = () =>
-  play((ac, out, at) => hiss(ac, out, at, 0.07, 0.3, "bandpass", 1000 + Math.random() * 900));
+  play((ac, out, at) => {
+    for (let t = 0; t < 1.5; t += 0.09 + Math.random() * 0.08) {
+      hiss(ac, out, at + t, 0.08 + Math.random() * 0.04, 0.26 * (1 - t / 1.7), "bandpass", 900 + Math.random() * 1000);
+    }
+  });
 
 /** Un coup par seconde avant minuit. */
 export const tick = () =>

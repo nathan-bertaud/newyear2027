@@ -7,7 +7,7 @@ import { JOKES, pick } from "@/data/jokes";
 import type { Player } from "@/lib/protocol";
 import { LAST_STEP, sceneAt, winnersOf, type Scene, type Tally } from "@/lib/steps";
 import { useCeremony } from "@/lib/useCeremony";
-import { duck, setAmbience } from "@/lib/music";
+import { chooseSpeech, duck, savedSpeech, setAmbience } from "@/lib/music";
 import { drumroll, fanfare, readMuted, sadTrombone, setMuted, unlockSound } from "@/lib/sound";
 import { useDelayed } from "@/lib/useDelayed";
 import { useWakeLock } from "@/lib/useWakeLock";
@@ -186,6 +186,15 @@ function Controls({ scene, step, connected, move, reset }: {
   const [confirming, setConfirming] = useState(false);
   const [silent, setSilent] = useState(false);
   useEffect(() => setSilent(readMuted()), []);
+  const picker = useRef<HTMLInputElement>(null);
+  const [speech, setSpeech] = useState("");
+  useEffect(() => {
+    void savedSpeech().then((file) => setSpeech(file?.name ?? ""));
+  }, []);
+  const changeSpeech = (file: File | null) => {
+    setSpeech(file?.name ?? "");
+    void chooseSpeech(file);
+  };
   const idle = useIdleMouse();
   const fullscreen = () =>
     document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
@@ -211,6 +220,19 @@ function Controls({ scene, step, connected, move, reset }: {
           <button onClick={() => setConfirming(true)}>Remettre à zéro</button>
           <button onClick={fullscreen}>Plein écran</button>
           <button onClick={() => { setMuted(!silent); setSilent(!silent); }}>{silent ? "Remettre le son" : "Couper le son"}</button>
+          <button title={speech} onClick={() => (speech ? changeSpeech(null) : picker.current?.click())}>
+            {speech ? "Retirer ma musique" : "Musique du discours"}
+          </button>
+          <input
+            ref={picker}
+            type="file"
+            accept="audio/*"
+            hidden
+            onChange={(e) => {
+              changeSpeech(e.target.files?.[0] ?? null);
+              e.target.value = "";
+            }}
+          />
         </>
       )}
       <span className="controls-gap" />

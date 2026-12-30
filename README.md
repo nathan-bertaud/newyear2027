@@ -49,4 +49,5 @@ Un vote par navigateur et par catégorie, modifiable jusqu'à la clôture. Les s
 
 Kevin MacLeod ([incompetech.com](https://incompetech.com)), sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), volume égalisé et fichiers recompressés :
 « Court of the Queen » et « In Your Arms » en fond, « Canon in D Major » (Pachelbel) pour les discours.
+Dans la régie, « Musique du discours » joue à la place un fichier du PC : il reste dans ce navigateur, rien n'est envoyé.
 Pour en changer, remplacer les fichiers de `public/musique`. Le dépôt et le site sont publics : uniquement des morceaux libres.
