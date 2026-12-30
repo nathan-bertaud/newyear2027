@@ -359,6 +359,7 @@ button:disabled { cursor: default; opacity: .45; }
 .awards li + li { padding-top: .7em; border-top: 1px solid rgb(255 236 204 / .18); }
 .awards:has(li:nth-child(6)) li { padding-top: .7em; }
 .screen .awards { padding: 1.3em 1.7em; }
+.screen .awards:has(li:nth-child(6)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .screen .awards:has(li:nth-child(9)) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35em 1.8em; padding-block: .8em 1.1em; font-size: calc(var(--u) * 1.6); }
 .screen .awards:has(li:nth-child(9)) strong { font-size: 1.6em; }
 .end:has(.awards li:nth-child(9)) h1 { font-size: calc(var(--u) * 5.5); }

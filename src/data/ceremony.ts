@@ -77,7 +77,7 @@ export const CATEGORIES: Category[] = [
       { id: "romain", name: "Romain", reason: "Dans « Le renaaaaard »" },
       { id: "lucien", name: "Lucien", reason: "Dans « Du Smecta dans le Ricard »" },
       { id: "valentin", name: "Valentin", reason: "Dans « Un œil à l'est, un œil à l'ouest »" },
-      { id: "manon", name: "Manon", reason: "Dans « Le vomis dans la villa »" },
+      { id: "manon", name: "Manon", reason: "Dans « Le vomi dans la villa »" },
     ],
   },
   {
@@ -123,9 +123,9 @@ export const CATEGORIES: Category[] = [
     question: "Qui mérite un prix pour sa gentillesse et son dévouement ?",
     nominees: [
       { id: "albane", name: "Albane", reason: "Elle supporte les blagues de son mec" },
-      { id: "margot", name: "Margot", reason: "Merci d'aider les petits africains" },
+      { id: "margot", name: "Margot", reason: "Merci d'aider les petits Africains" },
       { id: "noemie", name: "Noémie", reason: "Elle se marie en 2028" },
-      { id: "lucien", name: "Lucien", reason: "Superbe idée ce petit center parcs" },
+      { id: "lucien", name: "Lucien", reason: "Superbe idée ce petit Center Parcs" },
     ],
   },
 ];
