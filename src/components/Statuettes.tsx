@@ -10,6 +10,14 @@ const STATUETTES: { id: StatuetteId; title: string; about: string }[] = [
   { id: "fantome", title: "Fantôme", about: "Jamais là" },
   { id: "romance", title: "Romance de l'année", about: "Coin coin" },
   { id: "trainard", title: "Traînard", about: "Le saoulot" },
+  { id: "passion", title: "Passion de con", about: "Vit pour les caméras" },
+  { id: "radin", title: "Le radin d'or", about: "Un vrai rat" },
+  { id: "arrive", title: "Meilleur « j'arrive »", about: "Encore sous la douche" },
+  { id: "rire", title: "Fou rire de l'année", about: "Aux larmes" },
+  { id: "expert", title: "L'expert en tout", about: "Surtout sans savoir" },
+  { id: "drama", title: "Drama de l'année", about: "Tragédie en un acte" },
+  { id: "beauf", title: "Beauf de l'année", about: "Merguez et claquettes" },
+  { id: "honneur", title: "Oscar d'honneur", about: "Pour finir en douceur" },
 ];
 /** Nombre d'angles dans les images « -tour ». */
 const FRAMES = 24;

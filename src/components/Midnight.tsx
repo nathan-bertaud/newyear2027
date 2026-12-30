@@ -5,8 +5,7 @@ import { EVENT } from "@/data/ceremony";
 import { duck } from "@/lib/music";
 import { fanfare, tick } from "@/lib/sound";
 import { useNow } from "@/lib/useNow";
-import { GoldBurst } from "./GoldBurst";
-import { GoldLeaf } from "./GoldLeaf";
+import { Gold } from "./Gold";
 import { GoldName } from "./GoldName";
 
 const TAKEOVER = 10;
@@ -53,8 +52,8 @@ export function Midnight({ visible }: { visible: boolean }) {
       <div className="midnight">
         <div className="rays" aria-hidden />
         <GoldName name={EVENT.newYear} />
-        <GoldLeaf />
-        <GoldBurst key={Math.floor(-left / BURST_EVERY)} />
+        <Gold rain />
+        <Gold burst key={Math.floor(-left / BURST_EVERY)} />
       </div>
     );
   }

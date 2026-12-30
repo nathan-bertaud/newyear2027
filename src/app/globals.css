@@ -286,8 +286,8 @@ button:disabled { cursor: default; opacity: .45; }
 .flash { position: fixed; inset: 0; z-index: 6; pointer-events: none; background: radial-gradient(circle, #fffdf6 25%, #fbe6b6 70%, #e9bd6c); }
 .flash-in { animation: flash .35s 3.25s ease-in both; }
 .flash-out { animation: fade-out 1.1s ease-out both; }
-.gold-burst { position: fixed; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
-.rays { position: absolute; left: 50%; top: 50%; z-index: -1; width: 170vmax; aspect-ratio: 1; margin: -85vmax; pointer-events: none; background: repeating-conic-gradient(rgb(250 214 142 / .3) 0 5deg, transparent 9deg 16deg, rgb(250 214 142 / .16) 20deg 22deg, transparent 26deg 30deg); mask: radial-gradient(closest-side, #000, transparent 72%); -webkit-mask: radial-gradient(closest-side, #000, transparent 72%); animation: rays-in 1.6s var(--settle) both, turn 90s linear infinite; }
+.gold { position: fixed; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
+.rays { position: absolute; left: 50%; top: 50%; z-index: -1; width: 122vmax; aspect-ratio: 1; margin: -61vmax; pointer-events: none; background: url(/decor/rayons.webp) 0 0 / 100% 100%; will-change: transform; animation: rays-in 1.6s var(--settle) both, turn 90s linear infinite; }
 .reveal > .statuette { animation: ascend 1.5s .1s var(--settle) both; }
 
 .reveal { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 4); }
@@ -297,12 +297,12 @@ button:disabled { cursor: default; opacity: .45; }
 .verdict:has(.winner + .winner) h1 { font-size: calc(var(--u) * 6); }
 .winner { margin-top: .4em; }
 .gold-name .word { display: inline-block; }
-.gold-name i { display: inline-block; padding-bottom: .08em; font-style: normal; background: var(--foil) 0 0 / 320% 100%; background-clip: text; -webkit-background-clip: text; color: transparent; animation: land .9s calc(.45s + var(--i) * 65ms) var(--settle) both, shimmer 2.6s calc(1.6s + var(--i) * 90ms) ease-in-out infinite alternate; }
+.gold-name i { display: inline-block; padding-bottom: .08em; font-style: normal; background: var(--foil) 0 0 / 320% 100%; background-clip: text; -webkit-background-clip: text; color: transparent; animation: land .9s calc(.45s + var(--i) * 65ms) var(--settle) both, shimmer 2.6s calc(1.6s + var(--i) * 90ms) ease-in-out 3 alternate both; }
 .winner p { margin-top: .3em; font-size: 1.35em; animation: rise 1.4s 1.7s var(--settle) both; }
-.ranking { display: grid; gap: .45em; min-width: min(100%, calc(var(--u) * 42)); margin-top: 1.9em; padding: 1.1em 1.4em; animation: rise 1.4s 2.6s var(--settle) both; }
+.ranking { display: grid; gap: .45em; min-width: min(100%, calc(var(--u) * 42)); margin-top: 1.9em; padding: 1.1em 1.4em; animation: rise 1.4s 3.2s var(--settle) both; }
 .ranking li { display: grid; grid-template-columns: 1.1fr 1fr 4.2em; align-items: center; gap: 1.2em; }
 .bar { height: 1px; background: rgb(217 186 127 / .35); }
-.bar i { display: block; height: 5px; margin-top: -2px; background: var(--foil); transform-origin: 0; animation: grow 1.6s 3s var(--glide) both; }
+.bar i { display: block; height: 5px; margin-top: -2px; background: var(--foil); transform-origin: 0; animation: grow 1.6s 3.8s var(--glide) both; }
 
 /* Minuit et discours */
 .chip { position: fixed; top: calc(var(--u) * 2); right: max(7vw, calc(var(--u) * 6)); z-index: 5; padding: .45em 1.2em; border: 1px solid rgb(255 236 204 / .3); border-radius: 99px; background: rgb(26 7 10 / .72); font-variant-numeric: tabular-nums; animation: rise 1s var(--settle) both; }
@@ -369,8 +369,6 @@ button:disabled { cursor: default; opacity: .45; }
 .controls > .controls-gap { width: 1px; height: 20px; padding: 0; background: rgb(255 236 204 / .28); }
 .idle, .idle * { cursor: none; }
 
-.gold-leaf { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; perspective: 700px; }
-.gold-leaf i { position: absolute; top: -30px; clip-path: polygon(12% 0, 100% 22%, 82% 100%, 0 74%); background: linear-gradient(130deg, #9a7233, #fff1cd 45%, #c89d55); animation: flutter 8s linear 3 both; }
 
 @keyframes rise { from { opacity: 0; translate: 0 1.2em; } }
 @keyframes deal { from { opacity: 0; transform: translateY(70px) rotate(-3deg) scale(.96); } }
@@ -401,7 +399,6 @@ button:disabled { cursor: default; opacity: .45; }
 @keyframes float-up { 12% { opacity: 1; } 70% { opacity: 1; } to { opacity: 0; transform: translate(var(--sway), -85vh) rotate(var(--tilt)); } }
 @keyframes clap { 40% { scale: 1.5; rotate: -14deg; } }
 @keyframes grow { from { transform: scaleX(0); } }
-@keyframes flutter { to { transform: translate(var(--drift), 112vh) rotate3d(.7, 1, .4, var(--spin)); } }
 
 /* Téléphone couché */
 @media (max-height: 480px) {
@@ -427,5 +424,5 @@ button:disabled { cursor: default; opacity: .45; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .gold-leaf, .gold-burst, .flash { display: none; }
+  .gold, .flash { display: none; }
 }

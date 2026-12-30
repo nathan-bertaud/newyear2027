@@ -15,8 +15,7 @@ import { Applause } from "./Applause";
 import { Awards } from "./Awards";
 import { Curtain } from "./Curtain";
 import { Envelope } from "./Envelope";
-import { GoldBurst } from "./GoldBurst";
-import { GoldLeaf } from "./GoldLeaf";
+import { Gold } from "./Gold";
 import { GoldName } from "./GoldName";
 import { Honours } from "./Honours";
 import { HostLogin } from "./HostLogin";
@@ -117,7 +116,7 @@ export function BigScreen() {
         {scene.kind === "reveal" && <Reveal category={scene.category} index={scene.index} tally={state.results[scene.category.id]} />}
         {scene.kind === "end" && (
           <section className="end">
-            <GoldLeaf />
+            <Gold rain />
             <Statuette />
             <div>
               <h1>Palmarès</h1>
@@ -252,7 +251,10 @@ function Lobby({ players }: { players: Player[] }) {
 }
 
 function Voting({ category, players, closed }: { category: Category; players: Player[]; closed: boolean }) {
-  useEffect(() => preloadTrophy(category.statuette), [category]);
+  useEffect(() => {
+    preloadTrophy(category.statuette);
+    new Image().src = "/decor/rayons.webp";
+  }, [category]);
   const voted = players.filter((p) => p.voted).length;
   // Un absent qui n'a pas voté ne bloque pas le compteur.
   const present = players.filter((p) => p.voted || p.online);
@@ -331,7 +333,7 @@ function Reveal({ category, index, tally = {} }: { category: Category; index: nu
   return (
     <>
     <div className="flash flash-out" aria-hidden />
-    {hasWinner && <><GoldBurst /><GoldLeaf /><SpeechTimer /></>}
+    {hasWinner && <><Gold burst rain /><SpeechTimer /></>}
     <section className="reveal">
       {hasWinner && <div className="rays" aria-hidden />}
       <Trophy id={category.statuette} />

@@ -58,7 +58,7 @@ export const CATEGORIES: Category[] = [
   {
     id: "danse",
     title: "Meilleure chorégraphie involontaire",
-    statuette: "romance",
+    statuette: "passion",
     question: "Quelle chute méritait un ralenti ?",
     nominees: [
       { id: "verglas", name: "Charlie sur le verglas", reason: "Triple boucle, zéro réception" },
