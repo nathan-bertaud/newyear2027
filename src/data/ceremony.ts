@@ -6,14 +6,19 @@ export type Nominee = {
   name: string;
   /** Petite phrase sous le nom. */
   reason?: string;
-  /** Photo dans public/nomines, ex. "/nomines/camille.jpg". Sans photo : une initiale. */
-  image?: string;
 };
+
+/** Statuettes de public/statuettes, visibles sur /statuettes. */
+export type StatuetteId =
+  | "boulet" | "fantome" | "romance" | "trainard" | "passion"
+  | "radin" | "arrive" | "rire" | "expert" | "drama" | "honneur" | "beauf";
 
 export type Category = {
   id: string;
   title: string;
   question: string;
+  /** Sans elle, la révélation montre la statuette d'origine. */
+  statuette?: StatuetteId;
   nominees: Nominee[];
 };
 
@@ -30,6 +35,7 @@ export const CATEGORIES: Category[] = [
   {
     id: "retard",
     title: "Meilleur retard",
+    statuette: "trainard",
     question: "Qui a dit « j'arrive dans 5 minutes » depuis sa douche ?",
     nominees: [
       { id: "camille", name: "Camille", reason: "Pour « je pars, là »" },
@@ -41,6 +47,7 @@ export const CATEGORIES: Category[] = [
   {
     id: "cuisine",
     title: "Meilleurs effets spéciaux en cuisine",
+    statuette: "boulet",
     question: "Quel plat a déclenché le détecteur de fumée ?",
     nominees: [
       { id: "raclette", name: "La raclette de Lou", reason: "Fumigène inclus" },
@@ -51,6 +58,7 @@ export const CATEGORIES: Category[] = [
   {
     id: "danse",
     title: "Meilleure chorégraphie involontaire",
+    statuette: "romance",
     question: "Quelle chute méritait un ralenti ?",
     nominees: [
       { id: "verglas", name: "Charlie sur le verglas", reason: "Triple boucle, zéro réception" },

@@ -1,4 +1,4 @@
-// Un drap qui flotte sur des chaussures vides : personne dessous.
+// Haut-de-forme sur un drap qui flotte sur des chaussures vides : personne dessous.
 vec2 map(vec3 p){
   vec2 r=plinth(p);
   vec3 q=vec3(abs(p.x),p.yz);
@@ -16,7 +16,11 @@ vec2 map(vec3 p){
   r=add(r,ell(e,vec3(.062,.105,.07)),2.);
   r=add(r,ell(p-vec3(0,3.0,.34),vec3(.06,.08,.07)),2.);
   vec3 h=p-vec3(.02,3.53,0);h.xy=rot(-.2)*h.xy;
-  r=add(r,hat(h,.88),1.);
+  h.y+=.03;
+  float t=cyl(h-vec3(0,.25,0),.185+.12*h.y*h.y,.25,.015);
+  t=min(t,cyl(h-vec3(0,.0,0),.33,.016,.012));
+  r=add(r,t*.85,1.);
+  r=add(r,cyl(h-vec3(0,.075,0),.197,.045,.01),3.);
   // chaussures vides
   vec3 c=q-vec3(.17,.95,.06);c.xz=rot(-.18)*c.xz;
   float s=smin(ell(c-vec3(0,-.005,.12),vec3(.1,.075,.17)),cap(c,vec3(0,.0,-.08),vec3(0,.1,-.09),.09,.085),.08);

@@ -4,9 +4,9 @@ Les invités votent sur leur téléphone (`/`), le PC affiche la cérémonie et 
 
 ## Contenu
 
-Tout est dans `src/data/ceremony.ts` : titre, catégories, nominés. Photos dans `public/nomines`.
+Tout est dans `src/data/ceremony.ts` : titre, catégories, nominés.
 
-Les statuettes des catégories se regardent sur `/statuettes` (même code que la régie). Elles sont sculptées dans `outils/statuettes/*.glsl` et recalculées avec `node outils/statuettes/rendu.mjs boulet 1600 public/statuettes/boulet.webp` (Chrome requis).
+Les statuettes des catégories se regardent sur `/statuettes` (même code que la régie). Elles sont sculptées dans `outils/statuettes/*.glsl` et recalculées avec `outils/statuettes/tour.sh boulet` (Chrome et ffmpeg requis, quelques minutes). Le champ `statuette` d'une catégorie choisit celle qui tourne à la révélation.
 Les blagues de l'interface sont à part, dans `src/data/jokes.ts`.
 Ne plus changer les `id` une fois la soirée lancée, les votes y sont rattachés.
 

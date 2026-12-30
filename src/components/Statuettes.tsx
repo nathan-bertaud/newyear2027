@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { StatuetteId } from "@/data/ceremony";
 import { useHost } from "@/lib/useHost";
 import { HostLogin } from "./HostLogin";
 
-const STATUETTES = [
+const STATUETTES: { id: StatuetteId; title: string; about: string }[] = [
   { id: "boulet", title: "Le pire boulet", about: "La pire gaffe" },
   { id: "fantome", title: "Fantôme", about: "Jamais là" },
   { id: "romance", title: "Romance de l'année", about: "Coin coin" },
   { id: "trainard", title: "Traînard", about: "Le saoulot" },
-  { id: "passion", title: "Passion de con", about: "Vit pour les caméras" },
 ];
 /** Nombre d'angles dans les images « -tour ». */
 const FRAMES = 24;
@@ -40,6 +40,7 @@ function Gallery() {
   return (
     <main className="gallery">
       <h1>Les statuettes</h1>
+      <p>Glissez sur une statuette pour la tourner.</p>
       <ul>
         {STATUETTES.map(({ id, title, about }, i) => {
           const angle = angles[i];
@@ -69,7 +70,6 @@ function Gallery() {
         })}
       </ul>
       <button className="btn" onClick={toggle}>{spinning ? "Remettre de face" : "Tout faire tourner"}</button>
-      <p>Glissez sur une statuette pour la tourner.</p>
     </main>
   );
 }

@@ -11,9 +11,9 @@ import { Awards } from "./Awards";
 import { Curtain } from "./Curtain";
 import { Honours } from "./Honours";
 import { MiniGame } from "./MiniGame";
-import { Portrait } from "./Portrait";
 import { Seal } from "./Seal";
 import { Statuette } from "./Statuette";
+import { preloadTrophy, Trophy } from "./Trophy";
 
 const TOKEN_KEY = "oscars.token";
 const NAME_KEY = "oscars.name";
@@ -200,7 +200,6 @@ function VoteForm({ category, opensAt, chosen, closed, disabled, onRun, onVote }
             disabled={disabled}
             onClick={() => onVote(nominee.id)}
           >
-            <Portrait nominee={nominee} />
             <strong>{nominee.name}</strong>
             <span className="seal-slot" aria-hidden>{chosen === nominee.id && <Seal />}</span>
           </button>
@@ -230,6 +229,7 @@ function PhoneReveal({ category, index, tally, chosen, disabled, onClap }: {
 }) {
   const [claps, setClaps] = useState(0);
   const shown = useDelayed(SPOILER_DELAY);
+  useEffect(() => preloadTrophy(category.statuette, true), [category]);
   if (!shown) {
     return (
       <section className="phone-message">
@@ -243,7 +243,7 @@ function PhoneReveal({ category, index, tally, chosen, disabled, onClap }: {
   return (
     <section className="phone-message">
       <p>{category.title}</p>
-      {winners.some((w) => w.image) ? <div className="phone-winners">{winners.map((w) => <Portrait key={w.id} nominee={w} />)}</div> : <Statuette />}
+      <Trophy id={category.statuette} small />
       <h1>{winners.map((w) => w.name).join(" et ") || "Personne"}</h1>
       {chosen && <p>{pick(won ? JOKES.goodPick : JOKES.badPick, index)}</p>}
       {winners.length > 0 && (

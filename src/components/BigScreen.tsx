@@ -21,10 +21,10 @@ import { GoldName } from "./GoldName";
 import { Honours } from "./Honours";
 import { HostLogin } from "./HostLogin";
 import { Midnight } from "./Midnight";
-import { Portrait } from "./Portrait";
 import { Quips } from "./Quips";
 import { SpeechTimer } from "./SpeechTimer";
 import { Statuette } from "./Statuette";
+import { preloadTrophy, Trophy } from "./Trophy";
 
 // À garder en phase avec les animations de .opening et du rideau dans globals.css.
 const DRUMROLL = 3600;
@@ -252,6 +252,7 @@ function Lobby({ players }: { players: Player[] }) {
 }
 
 function Voting({ category, players, closed }: { category: Category; players: Player[]; closed: boolean }) {
+  useEffect(() => preloadTrophy(category.statuette), [category]);
   const voted = players.filter((p) => p.voted).length;
   // Un absent qui n'a pas voté ne bloque pas le compteur.
   const present = players.filter((p) => p.voted || p.online);
@@ -286,10 +287,9 @@ function Voting({ category, players, closed }: { category: Category; players: Pl
           </div>
         </div>
       </div>
-      <ul className="nominees" style={{ "--cols": count > 5 ? Math.ceil(count / 2) : count, "--pace": `${paceOf(count)}s` } as CSSProperties}>
+      <ul className="nominees" style={{ "--cols": count > 5 ? 2 : 1, "--pace": `${paceOf(count)}s` } as CSSProperties}>
         {category.nominees.map((n, i) => (
           <li key={n.id} style={{ "--i": i } as CSSProperties}>
-            <Portrait nominee={n} />
             <strong>{n.name}</strong>
             {n.reason && <span>{n.reason}</span>}
           </li>
@@ -334,7 +334,7 @@ function Reveal({ category, index, tally = {} }: { category: Category; index: nu
     {hasWinner && <><GoldBurst /><GoldLeaf /><SpeechTimer /></>}
     <section className="reveal">
       {hasWinner && <div className="rays" aria-hidden />}
-      <Statuette />
+      <Trophy id={category.statuette} />
       <div className="verdict">
         <p className="counter">{category.title}{winners.length > 1 && ", ex æquo"}</p>
         {winners.map((w) => (
@@ -360,11 +360,6 @@ function Reveal({ category, index, tally = {} }: { category: Category; index: nu
         )}
         {hasWinner && <p className="aside speech">{pick(JOKES.speech, index)}</p>}
       </div>
-      {winners.some((w) => w.image) && (
-        <div className="winner-photos">
-          {winners.filter((w) => w.image).map((w) => <Portrait key={w.id} nominee={w} />)}
-        </div>
-      )}
     </section>
     </>
   );
