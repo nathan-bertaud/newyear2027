@@ -8,7 +8,21 @@ let ctx: AudioContext | undefined;
 let master: GainNode;
 let noise: AudioBuffer;
 let roll: AudioBuffer | undefined;
+let reveal: AudioBuffer | undefined;
 let muted = false;
+
+/** Insiste jusqu'à réussir : un raté réseau rendrait la révélation muette toute la soirée. */
+async function load(ac: AudioContext, name: string): Promise<AudioBuffer> {
+  for (;;) {
+    try {
+      const response = await fetch(`/musique/${name}.mp3`);
+      if (response.ok) return await ac.decodeAudioData(await response.arrayBuffer());
+    } catch {
+      // Nouvel essai ci-dessous.
+    }
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+  }
+}
 
 /** À appeler sur un geste : les navigateurs bloquent le son avant. */
 export function unlockSound() {
@@ -22,12 +36,8 @@ export function unlockSound() {
     const data = noise.getChannelData(0);
     for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
     startMusic(ctx, master);
-    const ac = ctx;
-    void fetch("/musique/tambour.mp3")
-      .then((response) => response.arrayBuffer())
-      .then((data) => ac.decodeAudioData(data))
-      .then((buffer) => (roll = buffer))
-      .catch(() => {});
+    void load(ctx, "tambour").then((buffer) => (roll = buffer));
+    void load(ctx, "revelation").then((buffer) => (reveal = buffer));
   }
   if (ctx.state !== "running") void ctx.resume();
 }
@@ -71,6 +81,16 @@ function hiss(ac: AudioContext, out: AudioNode, at: number, length: number, volu
   source.stop(at + length);
 }
 
+function sample(ac: AudioContext, out: AudioNode, at: number, buffer: AudioBuffer | undefined, volume: number) {
+  if (!buffer) return;
+  const source = ac.createBufferSource();
+  const gain = ac.createGain();
+  source.buffer = buffer;
+  gain.gain.value = volume;
+  source.connect(gain).connect(out);
+  source.start(at);
+}
+
 function boom(ac: AudioContext, out: AudioNode, at: number, volume: number) {
   const osc = ac.createOscillator();
   const gain = ac.createGain();
@@ -110,39 +130,18 @@ function brass(ac: AudioContext, out: AudioNode, at: number, length: number, fre
 /** Roulement de tambour : son coup final tombe `ms` après le départ, sur l'éclair. */
 export function drumroll(ms: number) {
   const startedAt = Date.now();
-  const stop = play((ac, out, at) => {
-    if (!roll) return;
-    const source = ac.createBufferSource();
-    source.buffer = roll;
-    source.connect(out);
-    out.gain.value = 1.4;
-    source.start(at);
-  });
+  const stop = play((ac, out, at) => sample(ac, out, at, roll, 1.4));
   // Arrivé au bout, on laisse résonner le coup final.
   return () => {
     if (Date.now() - startedAt < ms - 100) stop();
   };
 }
 
-/** Coup de cymbale et cuivres. */
+/** Final d'orchestre et salle qui applaudit, une dizaine de secondes. */
 export const fanfare = () =>
   play((ac, out, at) => {
-    boom(ac, out, at, 1);
-    hiss(ac, out, at, 2, 0.45, "highpass", 5000);
-    const [c4, e4, g4, c5, e5, g5] = [261.6, 329.6, 392, 523.3, 659.3, 784];
-    const chords: [start: number, length: number, notes: number[]][] = [
-      [0.1, 0.16, [c4, e4, g4]],
-      [0.28, 0.16, [c4, e4, g4]],
-      [0.46, 0.16, [c4, e4, g4]],
-      [0.64, 0.42, [e4, g4, c5]],
-      [1.08, 0.2, [c4, g4, c5]],
-      [1.3, 1.9, [c4, g4, c5, e5, g5]],
-    ];
-    for (const [start, length, notes] of chords) {
-      for (const note of notes) brass(ac, out, at + start, length, note, 0.09);
-    }
-    boom(ac, out, at + 1.3, 0.9);
-    hiss(ac, out, at + 1.3, 2, 0.3, "highpass", 5000);
+    boom(ac, out, at, 0.8);
+    sample(ac, out, at, reveal, 1.2);
   });
 
 /** Trombone dépité, quand personne n'a voté. */

@@ -49,6 +49,6 @@ Un vote par navigateur et par catégorie, modifiable jusqu'à la clôture. Les s
 ## Musiques
 
 Kevin MacLeod ([incompetech.com](https://incompetech.com)), sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), volume égalisé et fichiers recompressés :
-« Court of the Queen » et « In Your Arms », en fond.
+« Court of the Queen » et « In Your Arms », en fond ; « The Curtain Rises », extrait mixé avec des applaudissements de [BigSoundBank](https://bigsoundbank.com) (CC0), pour la révélation (`revelation.mp3`).
 Roulement de tambour (`tambour.mp3`) : le coup final doit rester à 3,6 s, durée de l'ouverture de l'enveloppe.
 Discours (`discours.mp3`) : thème de fin des Oscars, pour la soirée.

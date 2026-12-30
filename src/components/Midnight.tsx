@@ -11,7 +11,7 @@ import { GoldName } from "./GoldName";
 
 const TAKEOVER = 10;
 const PARTY = 60;
-const FANFARE = 5;
+const FANFARE = 9;
 const BURST_EVERY = 5;
 
 const two = (n: number) => String(n).padStart(2, "0");

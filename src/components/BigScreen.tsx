@@ -28,7 +28,9 @@ import { Statuette } from "./Statuette";
 const CODE_KEY = "oscars.host";
 // À garder en phase avec les animations de .opening et du rideau dans globals.css.
 const DRUMROLL = 3600;
-const FANFARE = 5000;
+/** Le fond musical attend la fin de la fanfare, que le discours enchaîne. */
+const FANFARE = 10_500;
+const TROMBONE = 4000;
 /** Volume du fond musical à chaque étape. */
 const AMBIENCE: Record<Scene["kind"], number> = { lobby: 0.7, vote: 0.45, envelope: 0.25, reveal: 0.35, end: 0.7, honours: 0.7 };
 // Absorbe les doubles appuis de la télécommande.
@@ -337,7 +339,7 @@ function Reveal({ category, index, tally = {} }: { category: Category; index: nu
     if (!shown) return drumroll(DRUMROLL);
     return hasWinner ? fanfare() : sadTrombone();
   }, [shown, hasWinner]);
-  const settled = useDelayed(DRUMROLL + FANFARE);
+  const settled = useDelayed(DRUMROLL + (hasWinner ? FANFARE : TROMBONE));
   useEffect(() => {
     if (!settled) return duck(0.03);
   }, [settled]);
