@@ -1,5 +1,5 @@
 import { CATEGORIES } from "@/data/ceremony";
-import { winnersOf, type Tally } from "@/lib/steps";
+import { namesOf, winnersOf, type Tally } from "@/lib/steps";
 
 export function Awards({ results }: { results: Record<string, Tally> }) {
   return (
@@ -7,7 +7,7 @@ export function Awards({ results }: { results: Record<string, Tally> }) {
       {CATEGORIES.map((category) => (
         <li key={category.id}>
           <span>{category.title}</span>
-          <strong>{winnersOf(category, results[category.id]).map((n) => n.name).join(" et ") || "Personne"}</strong>
+          <strong>{namesOf(winnersOf(category, results[category.id])).join(" et ") || "Personne"}</strong>
         </li>
       ))}
     </ol>

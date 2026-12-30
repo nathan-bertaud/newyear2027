@@ -1,4 +1,4 @@
-import { CATEGORIES, type Category } from "../data/ceremony";
+import { CATEGORIES, type Category, type Nominee } from "../data/ceremony";
 
 export type Tally = Record<string, number>;
 
@@ -32,6 +32,12 @@ export const paceOf = (count: number) => (count > 5 ? 2.2 : 3.3);
 /** Durée de la présentation, en ms : départ à 1,4 s et 3 s pour le dernier, comme .nominees dans globals.css. */
 export const presentationOf = ({ nominees }: Category) =>
   (1.4 + (nominees.length - 1) * paceOf(nominees.length) + 3) * 1000;
+
+/** Prénoms sans doublon : une même personne peut occuper plusieurs places. */
+export const namesOf = (nominees: Nominee[]) => [...new Set(nominees.map((n) => n.name))];
+
+/** Vrai si le prénom seul ne suffit pas à distinguer les nominés. */
+export const sharesName = ({ nominees }: Category) => namesOf(nominees).length < nominees.length;
 
 /** Plusieurs gagnants en cas d'égalité, aucun sans vote. */
 export function winnersOf(category: Category, tally: Tally = {}) {

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { CATEGORIES, EVENT, type Category } from "@/data/ceremony";
 import { JOKES, pick } from "@/data/jokes";
 import type { Player } from "@/lib/protocol";
-import { LAST_STEP, paceOf, sceneAt, winnersOf, type Scene, type Tally } from "@/lib/steps";
+import { LAST_STEP, namesOf, paceOf, sceneAt, sharesName, winnersOf, type Scene, type Tally } from "@/lib/steps";
 import { useHost } from "@/lib/useHost";
 import { duck, setAmbience } from "@/lib/music";
 import { drumroll, fanfare, readMuted, sadTrombone, setMuted, unlockSound } from "@/lib/sound";
@@ -304,6 +304,7 @@ function Voting({ category, players, closed }: { category: Category; players: Pl
 function Reveal({ category, index, tally = {} }: { category: Category; index: number; tally?: Tally }) {
   const shown = useDelayed(DRUMROLL);
   const winners = winnersOf(category, tally);
+  const names = namesOf(winners);
   const hasWinner = winners.length > 0;
 
   useEffect(() => {
@@ -338,11 +339,11 @@ function Reveal({ category, index, tally = {} }: { category: Category; index: nu
       {hasWinner && <div className="rays" aria-hidden />}
       <Trophy id={category.statuette} />
       <div className="verdict">
-        <p className="counter">{category.title}{winners.length > 1 && ", ex æquo"}</p>
-        {winners.map((w) => (
-          <div key={w.id} className="winner">
-            <GoldName name={w.name} />
-            {w.reason && <p>{w.reason}</p>}
+        <p className="counter">{category.title}{names.length > 1 && ", ex æquo"}</p>
+        {names.map((name) => (
+          <div key={name} className="winner">
+            <GoldName name={name} />
+            {winners.map((w) => w.name === name && w.reason && <p key={w.id}>{w.reason}</p>)}
           </div>
         ))}
         {winners.length === 0 && <><h1>Personne n&apos;a voté</h1><p className="aside">{JOKES.noVotes}</p></>}
@@ -352,7 +353,7 @@ function Reveal({ category, index, tally = {} }: { category: Category; index: nu
               const votes = tally[n.id] ?? 0;
               return (
                 <li key={n.id}>
-                  <span>{n.name}</span>
+                  <span>{sharesName(category) ? n.reason : n.name}</span>
                   <span className="bar"><i style={{ width: `${(votes / total) * 100}%` }} /></span>
                   <span>{votes} vote{votes > 1 ? "s" : ""}</span>
                 </li>

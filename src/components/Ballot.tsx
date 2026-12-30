@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { EVENT, type Category } from "@/data/ceremony";
 import { JOKES, pick } from "@/data/jokes";
 import { NAME_MAX, type ErrorCode } from "@/lib/protocol";
-import { presentationOf, sceneAt, winnersOf, type Tally } from "@/lib/steps";
+import { namesOf, sharesName, presentationOf, sceneAt, winnersOf, type Tally } from "@/lib/steps";
 import { useCeremony } from "@/lib/useCeremony";
 import { useDelayed } from "@/lib/useDelayed";
 import { Awards } from "./Awards";
@@ -200,7 +200,7 @@ function VoteForm({ category, opensAt, chosen, closed, disabled, onRun, onVote }
             disabled={disabled}
             onClick={() => onVote(nominee.id)}
           >
-            <strong>{nominee.name}</strong>
+            <strong>{nominee.name}{sharesName(category) && <small>{nominee.reason}</small>}</strong>
             <span className="seal-slot" aria-hidden>{chosen === nominee.id && <Seal />}</span>
           </button>
         ))}
@@ -244,7 +244,7 @@ function PhoneReveal({ category, index, tally, chosen, disabled, onClap }: {
     <section className="phone-message">
       <p>{category.title}</p>
       <Trophy id={category.statuette} small />
-      <h1>{winners.map((w) => w.name).join(" et ") || "Personne"}</h1>
+      <h1>{namesOf(winners).join(" et ") || "Personne"}</h1>
       {chosen && <p>{pick(won ? JOKES.goodPick : JOKES.badPick, index)}</p>}
       {winners.length > 0 && (
         <button className="btn clap" disabled={disabled} onClick={() => { onClap(); setClaps((n) => n + 1); }}>
