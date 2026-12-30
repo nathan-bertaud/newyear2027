@@ -233,8 +233,8 @@ button:disabled { cursor: default; opacity: .45; }
 .qr figcaption { margin-top: .4em; font-size: .8em; overflow-wrap: anywhere; }
 
 .guests { display: flex; flex-wrap: wrap; gap: .1em 1em; margin-top: .3em; font-family: var(--display); font-size: 1.5em; line-height: 1.25; }
-.lobby-guests:has(li:nth-child(11)) .guests { font-family: inherit; font-size: 1em; }
-.lobby-guests:has(li:nth-child(11)) .quips { display: none; }
+.lobby-guests:has(li:nth-child(5)) .guests { font-family: inherit; font-size: 1em; }
+.lobby-guests:has(li:nth-child(9)) .quips { display: none; }
 .lobby-guests .guests { max-height: 8.75em; overflow: hidden; }
 .lobby-guests:has(li:nth-child(19)) .guests { max-height: 11.25em; font-size: .75em; }
 .guests li { color: var(--gold-light); transition: color .8s, opacity .8s; }

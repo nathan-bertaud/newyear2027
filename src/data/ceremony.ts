@@ -25,7 +25,7 @@ export type Category = {
 export const EVENT = {
   title: "Les LPB Awards",
   /** Le titre coupé en deux, de part et d'autre de la statuette. */
-  titleParts: ["Les Oscars", "du Réveillon"],
+  titleParts: ["Les LPB", "Awards"],
   /** Heure du PC qui affiche le grand écran. */
   midnight: "2027-01-01T00:00:00",
   newYear: "Bonne année 2027",
@@ -42,7 +42,7 @@ export const CATEGORIES: Category[] = [
       { id: "portefeuille", name: "Valentin", reason: "Dans « Le portefeuille a pris son envol » (dans son camion ouvert, aux cuicuites)" },
       { id: "cookeo", name: "Valentin", reason: "Dans « Pas de bol pour ce Cookeo »" },
       { id: "encore", name: "Valentin", reason: "Dans « Encore un portefeuille envolé » (à Center Parcs, cette fois)" },
-      { id: "table", name: "Valentin", reason: "Dans « Oh non, la table du airbnb n'aime pas les posca »" },
+      { id: "table", name: "Valentin", reason: "Dans « Oh non, la table du airbnb n'aime pas les poscas »" },
     ],
   },
   {
