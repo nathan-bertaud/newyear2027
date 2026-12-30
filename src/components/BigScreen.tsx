@@ -323,7 +323,7 @@ function Reveal({ category, index, tally = {} }: { category: Category; index: nu
     return (
       <>
         <section className="envelope-scene opening">
-          <h1>Et l&apos;Oscar est décerné à</h1>
+          <h1>Et l&apos;Award est décerné à</h1>
           <Envelope open />
         </section>
         <div className="flash flash-in" aria-hidden />
