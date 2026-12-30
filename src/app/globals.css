@@ -251,11 +251,11 @@ button:disabled { cursor: default; opacity: .45; }
 .turnout .guests { max-height: 6.25em; overflow: hidden; font-family: inherit; font-size: .9em; }
 .nominees { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: calc(var(--u) * 1.3) calc(var(--u) * 1.6); }
 /* Un nominé à la fois : le bandeau, un reflet, le nom, puis la raison. */
-.nominees li { --at: calc(var(--start) + var(--i) * var(--pace)); position: relative; display: flex; flex-direction: column; justify-content: center; min-height: calc(var(--u) * 8.4); padding: calc(var(--u) * 1) calc(var(--u) * 2.4) calc(var(--u) * 1) calc(var(--u) * 3.4); animation: enter 2s var(--at) var(--settle) both; }
+.nominees li { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: calc(var(--u) * 8.4); padding: calc(var(--u) * 1) calc(var(--u) * 2.4) calc(var(--u) * 1) calc(var(--u) * 3.4); animation: enter 2s var(--at) var(--settle) both; }
 .nominees li::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; box-shadow: 0 0 0 1px var(--gold-light), 0 0 calc(var(--u) * 5) rgb(244 206 130 / .5); pointer-events: none; animation: limelight calc(var(--pace) + .9s) calc(var(--at) + .2s) ease-in-out both; }
 .nominees li::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(112deg, transparent 38%, rgb(255 244 214 / .4) 50%, transparent 62%) 170% 0 / 280% 100% no-repeat; pointer-events: none; animation: sweep 1.9s calc(var(--at) + .5s) ease-in-out both; }
 .nominees strong { font-family: var(--display); font-weight: 400; font-size: calc(var(--u) * 4.2); line-height: 1.05; color: var(--gold-light); overflow-wrap: anywhere; animation: focus 1.4s calc(var(--at) + .8s) var(--settle) both; }
-.nominees li > span { margin-top: .2em; font-size: calc(var(--u) * 2); line-height: 1.25; text-wrap: balance; animation: rise 1.3s calc(var(--at) + 1.7s) var(--settle) both; }
+.nominees li > span { margin-top: .2em; font-size: calc(var(--u) * 2); line-height: 1.25; text-wrap: balance; }
 .nominees:not(:has(li:nth-child(4))) li { min-height: calc(var(--u) * 12); }
 .nominees:not(:has(li:nth-child(4))) strong { font-size: calc(var(--u) * 5.6); }
 .nominees:has(li:nth-child(5)) { row-gap: calc(var(--u) * .9); }

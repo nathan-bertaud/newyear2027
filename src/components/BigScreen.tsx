@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { CATEGORIES, EVENT, type Category } from "@/data/ceremony";
 import { JOKES, pick } from "@/data/jokes";
 import type { Player } from "@/lib/protocol";
-import { LAST_STEP, LETTER, namesOf, nomineesAt, paceOf, QUESTION_AT, sceneAt, sharesName, winnersOf, type Scene, type Tally } from "@/lib/steps";
+import { LAST_STEP, LETTER, namesOf, PHRASE_AT, sceneAt, scheduleOf, sharesName, winnersOf, type Scene, type Tally } from "@/lib/steps";
 import { useHost } from "@/lib/useHost";
 import { duck, setAmbience } from "@/lib/music";
 import { drumroll, fanfare, readMuted, sadTrombone, setMuted, unlockSound } from "@/lib/sound";
@@ -268,11 +268,12 @@ function Voting({ category, players, closed }: { category: Category; players: Pl
   const listed = crowded ? missing.slice(0, 5) : present;
   const hidden = crowded ? missing.length - listed.length : 0;
   const count = category.nominees.length;
+  const schedule = scheduleOf(category);
   return (
     <section className="voting">
       <div className="programme">
         <h1>{category.title}</h1>
-        <Typed className="question" text={category.question} delay={QUESTION_AT} />
+        <p className="question">{category.question}</p>
         <div className="turnout">
           <JoinCode />
           <div>
@@ -292,11 +293,11 @@ function Voting({ category, players, closed }: { category: Category; players: Pl
           </div>
         </div>
       </div>
-      <ul className="nominees" style={{ "--cols": count > 5 ? 2 : 1, "--pace": `${paceOf(count)}s`, "--start": `${nomineesAt(category)}s` } as CSSProperties}>
+      <ul className="nominees" style={{ "--cols": count > 5 ? 2 : 1 } as CSSProperties}>
         {category.nominees.map((n, i) => (
-          <li key={n.id} style={{ "--i": i } as CSSProperties}>
+          <li key={n.id} style={{ "--at": `${schedule[i].at}s`, "--pace": `${schedule[i].pace}s` } as CSSProperties}>
             <strong>{n.name}</strong>
-            {n.reason && <span>{n.reason}</span>}
+            {n.reason && <Typed text={n.reason} delay={schedule[i].at + PHRASE_AT} />}
           </li>
         ))}
       </ul>
@@ -348,7 +349,7 @@ function Reveal({ category, index, tally = {} }: { category: Category; index: nu
         {names.map((name) => (
           <div key={name} className="winner">
             <GoldName name={name} />
-            {winners.map((w) => w.name === name && w.reason && <Typed key={w.id} text={w.reason} delay={REASON_AT} />)}
+            {winners.map((w) => w.name === name && w.reason && <p key={w.id}><Typed text={w.reason} delay={REASON_AT} /></p>)}
           </div>
         ))}
         {winners.length === 0 && <><h1>Personne n&apos;a voté</h1><p className="aside">{JOKES.noVotes}</p></>}
