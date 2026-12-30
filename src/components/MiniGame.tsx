@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { JOKES, pick } from "@/data/jokes";
-import { actAt } from "@/lib/carpetWorld";
+import { actAt, SHIELD_COST } from "@/lib/carpetWorld";
 import { startRun, type Run } from "@/lib/redCarpetRun";
 
 const BEST_KEY = "oscars.record";
@@ -94,6 +94,7 @@ export function MiniGame({ onClose, onRun }: { onClose: () => void; onRun: (mete
             <h2>{phase === "ready" ? "La course au buffet" : `${score} mètres`}</h2>
             {phase === "over" && <p className="game-cue">{record ? "Nouveau record" : JOKES.gameActs[actAt(score)]}</p>}
             <p>{phase === "ready" ? JOKES.gameIntro : pick(JOKES.gameOver, falls - 1)}</p>
+            {phase === "ready" && <p>{SHIELD_COST} coupes = une vie</p>}
             <p className="game-cue">{phase === "ready" ? "Touchez pour sauter, deux fois pour rebondir." : "Touchez pour repartir"}</p>
           </div>
         )}
