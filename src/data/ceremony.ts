@@ -89,7 +89,7 @@ export const CATEGORIES: Category[] = [
       { id: "valentin", name: "Valentin", reason: "Dans « Le drone qui fait fuuuuu »" },
       { id: "romain", name: "Romain", reason: "Dans « Le surf 1 fois l'année »" },
       { id: "alicia", name: "Alicia", reason: "Dans « Les coloriages » (bouuu le bébé)" },
-      { id: "lucien", name: "Lucien", reason: "Dans « La course d'orientation d'Halloween » (on en peut plus)" },
+      { id: "lucien", name: "Lucien", reason: "Dans « La course d'orientation d'Halloween » (on n'en peut plus)" },
     ],
   },
   {
