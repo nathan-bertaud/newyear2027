@@ -9,6 +9,7 @@ import { useCeremony } from "@/lib/useCeremony";
 import { useDelayed } from "@/lib/useDelayed";
 import { Awards } from "./Awards";
 import { Curtain } from "./Curtain";
+import { Honours } from "./Honours";
 import { MiniGame } from "./MiniGame";
 import { Portrait } from "./Portrait";
 import { Quips } from "./Quips";
@@ -124,6 +125,7 @@ export function Ballot() {
           chosen={you.votes[scene.category.id]}
           closed={state.closed}
           disabled={!connected || state.closed}
+          onRun={(meters) => send({ type: "run", meters })}
           onVote={(nomineeId) => {
             if (send({ type: "vote", categoryId: scene.category.id, nomineeId })) navigator.vibrate?.(18);
           }}
@@ -157,15 +159,22 @@ export function Ballot() {
           <p className="aside">{JOKES.phoneEnd}</p>
         </section>
       )}
+      {scene.kind === "honours" && (
+        <section className="phone-message">
+          <h1>Mentions spéciales</h1>
+          {state.honours && <Honours honours={state.honours} />}
+        </section>
+      )}
     </main>
   );
 }
 
-function VoteForm({ category, chosen, closed, disabled, onVote }: {
+function VoteForm({ category, chosen, closed, disabled, onRun, onVote }: {
   category: Category;
   chosen?: string;
   closed: boolean;
   disabled: boolean;
+  onRun: (meters: number) => void;
   onVote: (nomineeId: string) => void;
 }) {
   // Le jeu vit dans le bulletin : il disparaît avec lui dès que les votes sont clos.
@@ -198,7 +207,7 @@ function VoteForm({ category, chosen, closed, disabled, onVote }: {
           : chosen ? "Vote scellé. Vous pouvez encore changer d'avis." : "Touchez un nom pour y poser votre sceau."}
       </p>
       {chosen && <button className="play" onClick={() => setPlaying(true)}>{JOKES.gameButton}</button>}
-      {chosen && playing && <MiniGame onClose={() => setPlaying(false)} />}
+      {chosen && playing && <MiniGame onRun={onRun} onClose={() => setPlaying(false)} />}
     </section>
   );
 }

@@ -17,8 +17,11 @@ import { Envelope } from "./Envelope";
 import { GoldBurst } from "./GoldBurst";
 import { GoldLeaf } from "./GoldLeaf";
 import { GoldName } from "./GoldName";
+import { Honours } from "./Honours";
+import { Midnight } from "./Midnight";
 import { Portrait } from "./Portrait";
 import { Quips } from "./Quips";
+import { SpeechTimer } from "./SpeechTimer";
 import { Statuette } from "./Statuette";
 
 const CODE_KEY = "oscars.host";
@@ -33,7 +36,8 @@ function nextLabel(scene: Scene) {
     case "vote": return "Clore les votes";
     case "envelope": return "Ouvrir l'enveloppe";
     case "reveal": return scene.index === CATEGORIES.length - 1 ? "Voir le palmarès" : "Catégorie suivante";
-    case "end": return "Terminé";
+    case "end": return "Mentions spéciales";
+    case "honours": return "Terminé";
   }
 }
 
@@ -118,7 +122,7 @@ export function BigScreen() {
 
   return (
     <main className="screen" data-scene={scene.kind}>
-      <Curtain open={scene.kind === "vote" || scene.kind === "reveal" || scene.kind === "end"} />
+      <Curtain open={scene.kind === "vote" || scene.kind === "reveal" || scene.kind === "end" || scene.kind === "honours"} />
       <div className="spot" aria-hidden />
       <div className="stage" key={step}>
         {scene.kind === "lobby" && <Lobby players={state.players} />}
@@ -142,7 +146,14 @@ export function BigScreen() {
             </div>
           </section>
         )}
+        {scene.kind === "honours" && (
+          <section className="end honours-scene">
+            <h1>Mentions spéciales</h1>
+            {state.honours && <Honours honours={state.honours} />}
+          </section>
+        )}
       </div>
+      <Midnight visible={scene.kind === "lobby" || scene.kind === "end" || scene.kind === "honours"} />
       {scene.kind === "reveal" && <Applause key={`claps-${step}`} onClap={onClap} />}
       <Controls
         scene={scene}
@@ -263,6 +274,8 @@ function Voting({ category, index, players, closed }: { category: Category; inde
   const voted = players.filter((p) => p.voted).length;
   // Un absent qui n'a pas voté ne bloque pas le compteur.
   const present = players.filter((p) => p.voted || p.online);
+  const missing = present.filter((p) => !p.voted);
+  const lastOnes = !closed && voted > 0 && missing.length > 0 && missing.length <= 2;
   const count = category.nominees.length;
   return (
     <section className="voting">
@@ -273,12 +286,18 @@ function Voting({ category, index, players, closed }: { category: Category; inde
         <div className="turnout">
           <JoinCode />
           <div>
+            {lastOnes ? (
+              <p className="last-ones" role="status">
+                On n&apos;attend plus que <strong>{missing.map((p) => p.name).join(" et ")}</strong>
+              </p>
+            ) : (<>
             <p className="vote-count" role="status">
               {closed ? "Votes clos" : present.length > 0 && voted === present.length ? "Tout le monde a voté" : `${voted} sur ${present.length} ont voté`}
             </p>
             <ul className="guests" aria-label="Votants">
               {present.map((p) => <li key={p.name} data-dim={!p.voted}>{p.name}</li>)}
             </ul>
+            </>)}
           </div>
         </div>
       </div>
@@ -323,7 +342,7 @@ function Reveal({ category, index, tally = {} }: { category: Category; index: nu
   return (
     <>
     <div className="flash flash-out" aria-hidden />
-    {hasWinner && <><GoldBurst /><GoldLeaf /></>}
+    {hasWinner && <><GoldBurst /><GoldLeaf /><SpeechTimer /></>}
     <section className="reveal">
       {hasWinner && <div className="rays" aria-hidden />}
       <Statuette />

@@ -5,16 +5,18 @@ export type Tally = Record<string, number>;
 export type Scene =
   | { kind: "lobby" }
   | { kind: "vote" | "envelope" | "reveal"; index: number; category: Category }
-  | { kind: "end" };
+  | { kind: "end" }
+  | { kind: "honours" };
 
 const KINDS = ["vote", "envelope", "reveal"] as const;
 
-/** 0 = accueil, puis vote / enveloppe / résultat par catégorie, puis palmarès. */
-export const LAST_STEP = CATEGORIES.length * KINDS.length + 1;
+/** 0 = accueil, puis vote / enveloppe / résultat par catégorie, puis palmarès et mentions. */
+export const LAST_STEP = CATEGORIES.length * KINDS.length + 2;
 
 export function sceneAt(step: number): Scene {
   if (step <= 0) return { kind: "lobby" };
-  if (step >= LAST_STEP) return { kind: "end" };
+  if (step >= LAST_STEP) return { kind: "honours" };
+  if (step === LAST_STEP - 1) return { kind: "end" };
   const index = Math.floor((step - 1) / KINDS.length);
   return { kind: KINDS[(step - 1) % KINDS.length], index, category: CATEGORIES[index] };
 }

@@ -16,12 +16,16 @@ function saveBest(meters: number) {
   return best;
 }
 
-export function MiniGame({ onClose }: { onClose: () => void }) {
+export function MiniGame({ onClose, onRun }: { onClose: () => void; onRun: (meters: number) => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const run = useRef<Run | null>(null);
   const overAt = useRef(0);
   const meters = useRef(0);
+  const report = useRef(onRun);
+  useEffect(() => {
+    report.current = onRun;
+  });
   const [score, setScore] = useState(0);
   const [best, setBest] = useState(0);
   const [falls, setFalls] = useState(0);
@@ -34,6 +38,7 @@ export function MiniGame({ onClose }: { onClose: () => void }) {
       run.current?.stop();
       // Partie coupée par la clôture des votes : le record compte quand même.
       saveBest(meters.current);
+      report.current(meters.current);
     };
   }, []);
 
@@ -47,6 +52,7 @@ export function MiniGame({ onClose }: { onClose: () => void }) {
       setPhase("over");
       setFalls((n) => n + 1);
       setBest(saveBest(m));
+      report.current(m);
     });
   }, []);
 

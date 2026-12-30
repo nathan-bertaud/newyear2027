@@ -21,6 +21,9 @@ export const EVENT = {
   title: "Les Oscars du Réveillon",
   /** Le titre coupé en deux, de part et d'autre de la statuette. */
   titleParts: ["Les Oscars", "du Réveillon"],
+  /** Heure du PC qui affiche le grand écran. */
+  midnight: "2027-01-01T00:00:00",
+  newYear: "Bonne année 2027",
 };
 
 export const CATEGORIES: Category[] = [

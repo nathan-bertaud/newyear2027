@@ -73,6 +73,7 @@ export const JOKES = {
     "Les perdants sont priés d'applaudir avec naturel.",
     "Merci de rendre le trophée avant de partir. Oui, vraiment.",
   ],
+  speechOver: "Merci, c'était très émouvant. Musique.",
 
   screenEnd: "Aucun nominé n'a été blessé pendant cette cérémonie. À part dans son orgueil.",
   phoneEnd: "Vous pouvez lâcher ce téléphone et reprendre une activité mondaine.",
