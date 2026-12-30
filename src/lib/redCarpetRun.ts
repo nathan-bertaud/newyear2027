@@ -278,7 +278,8 @@ export function startRun(canvas: HTMLCanvasElement, actNames: string[], { onScor
   };
 
   const tick = (now: number) => {
-    const dt = Math.min(0.034, (now - last) / 1000);
+    // La première image peut être datée d'avant le départ.
+    const dt = Math.min(0.034, Math.max(0, (now - last) / 1000));
     last = now;
     const { collected, saved } = step(world, dt);
     for (const g of collected) burst(g.x, g.z, 5, 110);

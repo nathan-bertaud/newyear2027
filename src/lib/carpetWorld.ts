@@ -26,7 +26,7 @@ export const ACTS: { from: number; adds: Kind[] }[] = [
   { from: 700, adds: ["drone", "tower", "trolley", "puddle"] },
 ];
 export const LAST_ACT = ACTS.length - 1;
-export const actAt = (meters: number) => ACTS.findLastIndex((act) => meters >= act.from);
+export const actAt = (meters: number) => Math.max(0, ACTS.findLastIndex((act) => meters >= act.from));
 
 export const RUNNER = { x: 44, w: 26, h: 66 };
 /** Coupes à ramasser pour encaisser une chute. */
