@@ -7,6 +7,7 @@ import { JOKES, pick } from "@/data/jokes";
 import type { Player } from "@/lib/protocol";
 import { LAST_STEP, sceneAt, winnersOf, type Scene, type Tally } from "@/lib/steps";
 import { useCeremony } from "@/lib/useCeremony";
+import { duck, setAmbience } from "@/lib/music";
 import { drumroll, fanfare, readMuted, sadTrombone, setMuted, unlockSound } from "@/lib/sound";
 import { useDelayed } from "@/lib/useDelayed";
 import { useWakeLock } from "@/lib/useWakeLock";
@@ -27,6 +28,9 @@ import { Statuette } from "./Statuette";
 const CODE_KEY = "oscars.host";
 // À garder en phase avec les animations de .opening et du rideau dans globals.css.
 const DRUMROLL = 3600;
+const FANFARE = 5000;
+/** Volume du fond musical à chaque étape. */
+const AMBIENCE: Record<Scene["kind"], number> = { lobby: 0.7, vote: 0.45, envelope: 0.25, reveal: 0.35, end: 0.7, honours: 0.7 };
 // Absorbe les doubles appuis de la télécommande.
 const STEP_COOLDOWN = 700;
 
@@ -66,6 +70,11 @@ export function BigScreen() {
   }, []);
 
   const step = state?.step ?? 0;
+  const ambience = isHost && state ? AMBIENCE[sceneAt(step).kind] : 0;
+  useEffect(() => {
+    setAmbience(ambience);
+    return () => setAmbience(0);
+  }, [ambience]);
   const changedAt = useRef(0);
   useEffect(() => {
     changedAt.current = Date.now();
@@ -150,6 +159,7 @@ export function BigScreen() {
           <section className="end honours-scene">
             <h1>Mentions spéciales</h1>
             {state.honours && <Honours honours={state.honours} />}
+            <p className="credits">Musique : Kevin MacLeod (incompetech.com), CC BY 4.0</p>
           </section>
         )}
       </div>
@@ -301,9 +311,9 @@ function Voting({ category, index, players, closed }: { category: Category; inde
           </div>
         </div>
       </div>
-      <ul className="nominees" style={{ "--cols": count > 5 ? Math.ceil(count / 2) : count } as CSSProperties}>
-        {category.nominees.map((n) => (
-          <li key={n.id}>
+      <ul className="nominees" style={{ "--cols": count > 5 ? Math.ceil(count / 2) : count, "--pace": count > 5 ? "1.8s" : "2.6s" } as CSSProperties}>
+        {category.nominees.map((n, i) => (
+          <li key={n.id} style={{ "--i": i } as CSSProperties}>
             <Portrait nominee={n} />
             <strong>{n.name}</strong>
             {n.reason && <span>{n.reason}</span>}
@@ -323,6 +333,10 @@ function Reveal({ category, index, tally = {} }: { category: Category; index: nu
     if (!shown) return drumroll(DRUMROLL);
     return hasWinner ? fanfare() : sadTrombone();
   }, [shown, hasWinner]);
+  const settled = useDelayed(DRUMROLL + FANFARE);
+  useEffect(() => {
+    if (!settled) return duck(0.03);
+  }, [settled]);
 
   if (!shown) {
     return (

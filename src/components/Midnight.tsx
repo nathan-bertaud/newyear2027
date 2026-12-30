@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { EVENT } from "@/data/ceremony";
+import { duck } from "@/lib/music";
 import { fanfare, tick } from "@/lib/sound";
 import { useNow } from "@/lib/useNow";
 import { GoldBurst } from "./GoldBurst";
@@ -10,6 +11,7 @@ import { GoldName } from "./GoldName";
 
 const TAKEOVER = 10;
 const PARTY = 60;
+const FANFARE = 5;
 const BURST_EVERY = 5;
 
 const two = (n: number) => String(n).padStart(2, "0");
@@ -37,6 +39,11 @@ export function Midnight({ visible }: { visible: boolean }) {
   useEffect(() => {
     if (party) return fanfare();
   }, [party]);
+  // Silence pour le décompte et la fanfare, puis la musique revient.
+  const hush = counting || (party && left > -FANFARE);
+  useEffect(() => {
+    if (hush) return duck(0);
+  }, [hush]);
 
   if (counting) {
     return <div className="midnight" role="timer"><strong key={left}>{left}</strong></div>;

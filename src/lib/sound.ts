@@ -1,4 +1,5 @@
-// Tous les sons sont synthétisés : aucun fichier audio à charger.
+// Les effets sont synthétisés ; les musiques sont dans music.ts.
+import { startMusic } from "./music";
 
 const MUTE_KEY = "oscars.muted";
 const VOLUME = 0.7;
@@ -19,6 +20,7 @@ export function unlockSound() {
     noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
     const data = noise.getChannelData(0);
     for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    startMusic(ctx, master);
   }
   if (ctx.state !== "running") void ctx.resume();
 }
@@ -145,32 +147,4 @@ export const tick = () =>
   play((ac, out, at) => {
     boom(ac, out, at, 0.8);
     brass(ac, out, at, 0.18, 523.3, 0.12);
-  });
-
-// Le Beau Danube bleu : une note par temps, « - » prolonge un silence.
-const WALTZ = "D4 F4 A4 A4 - A5 A5 - F5 F5 - D4 D4 F4 A4 A4 - A5 A5 - G5 G5 - C4 C4 E4 B4 B4 - B5 B5 - G5 G5 - C4 C4 E4 B4 B4 - B5 B5 - F5 F5 - -";
-// En ré majeur : les dièses sont déjà dans les fréquences.
-const PITCH: Record<string, number> = {
-  C4: 277.2, D4: 293.7, E4: 329.6, F4: 370, A4: 440, B4: 493.9, F5: 740, G5: 784, A5: 880, B5: 987.8,
-};
-const BEAT = 0.34;
-
-/** Valse qui enfle jusqu'à couvrir le discours, jouée deux fois. */
-export const orchestra = () =>
-  play((ac, out, at) => {
-    const swell = ac.createGain();
-    swell.gain.setValueAtTime(0.25, at);
-    swell.gain.linearRampToValueAtTime(1.2, at + 10);
-    swell.connect(out);
-    const notes = WALTZ.split(" ");
-    for (let i = 0; i < notes.length * 2; i++) {
-      const start = at + i * BEAT;
-      const beat = i % notes.length;
-      const bar = Math.floor(beat / 3);
-      const note = PITCH[notes[beat]];
-      if (note) brass(ac, swell, start, BEAT * 1.05, note, 0.13);
-      const tonic = bar < 6 || bar > 13;
-      if (beat % 3 === 0) brass(ac, swell, start, BEAT, tonic ? 146.8 : 110, 0.14);
-      else for (const f of tonic ? [220, 293.7] : [220, 277.2]) brass(ac, swell, start, BEAT * 0.5, f, 0.04);
-    }
   });
