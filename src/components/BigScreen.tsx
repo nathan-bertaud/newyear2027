@@ -1,12 +1,12 @@
 "use client";
 
 import QRCode from "qrcode";
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { CATEGORIES, EVENT, type Category } from "@/data/ceremony";
 import { JOKES, pick } from "@/data/jokes";
 import type { Player } from "@/lib/protocol";
 import { LAST_STEP, paceOf, sceneAt, winnersOf, type Scene, type Tally } from "@/lib/steps";
-import { useCeremony } from "@/lib/useCeremony";
+import { useHost } from "@/lib/useHost";
 import { duck, setAmbience } from "@/lib/music";
 import { drumroll, fanfare, readMuted, sadTrombone, setMuted, unlockSound } from "@/lib/sound";
 import { useDelayed } from "@/lib/useDelayed";
@@ -19,13 +19,13 @@ import { GoldBurst } from "./GoldBurst";
 import { GoldLeaf } from "./GoldLeaf";
 import { GoldName } from "./GoldName";
 import { Honours } from "./Honours";
+import { HostLogin } from "./HostLogin";
 import { Midnight } from "./Midnight";
 import { Portrait } from "./Portrait";
 import { Quips } from "./Quips";
 import { SpeechTimer } from "./SpeechTimer";
 import { Statuette } from "./Statuette";
 
-const CODE_KEY = "oscars.host";
 // À garder en phase avec les animations de .opening et du rideau dans globals.css.
 const DRUMROLL = 3600;
 /** Le fond musical attend la fin de la fanfare, que le discours enchaîne. */
@@ -49,17 +49,9 @@ function nextLabel(scene: Scene) {
 
 export function BigScreen() {
   useWakeLock();
-  const codeRef = useRef("");
   const onClap = useRef<((name: string) => void) | null>(null);
-  const [code, setCode] = useState("");
-  const { state, isHost, error, connected, send, clearError } = useCeremony(() => {
-    codeRef.current ||= localStorage.getItem(CODE_KEY) ?? "";
-    return codeRef.current ? { type: "host", code: codeRef.current } : null;
-  }, (name) => onClap.current?.(name));
-
-  useEffect(() => {
-    if (isHost) localStorage.setItem(CODE_KEY, codeRef.current);
-  }, [isHost]);
+  const host = useHost((name) => onClap.current?.(name));
+  const { state, isHost, connected, send } = host;
 
   useEffect(() => {
     readMuted();
@@ -104,30 +96,7 @@ export function BigScreen() {
     return () => window.removeEventListener("keydown", onKey);
   }, [move]);
 
-  if (!state) return <main className="screen screen-center"><Curtain /><p>Ouverture des portes… {JOKES.loading}</p></main>;
-
-  if (!isHost) {
-    const submit = (event: FormEvent) => {
-      event.preventDefault();
-      clearError();
-      codeRef.current = code;
-      send({ type: "host", code });
-    };
-    return (
-      <main className="screen screen-center">
-        <Curtain />
-        <Statuette />
-        <h1>Régie</h1>
-        <p className="aside">{JOKES.hostLogin}</p>
-        <form className="entry" onSubmit={submit}>
-          <label htmlFor="code">Code de la régie</label>
-          <input id="code" type="password" value={code} onChange={(e) => setCode(e.target.value)} required autoFocus />
-          {error === "bad_code" && <p className="form-error" role="alert">Ce code ne correspond pas. Bien tenté.</p>}
-          <button className="btn" disabled={!connected}>Prendre la main</button>
-        </form>
-      </main>
-    );
-  }
+  if (!state || !isHost) return <HostLogin {...host} />;
 
   const scene = sceneAt(step);
 

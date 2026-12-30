@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useHost } from "@/lib/useHost";
+import { HostLogin } from "./HostLogin";
 
 const STATUETTES = [
   { id: "boulet", title: "Le pire boulet", about: "La pire gaffe" },
@@ -13,8 +15,14 @@ const STATUETTES = [
 const FRAMES = 24;
 const FRONT = FRAMES / 2;
 
-/** Les statuettes des catégories, côte à côte, à faire tourner. */
+/** Réservé à la régie, pour ne rien dévoiler aux invités. */
 export function Statuettes() {
+  const host = useHost();
+  return host.isHost ? <Gallery /> : <HostLogin {...host} />;
+}
+
+/** Les statuettes des catégories, côte à côte, à faire tourner. */
+function Gallery() {
   const [angles, setAngles] = useState(() => STATUETTES.map(() => FRONT));
   const [spinning, setSpinning] = useState(false);
 
